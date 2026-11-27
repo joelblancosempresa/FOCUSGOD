@@ -452,7 +452,7 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
               style={{ background: "linear-gradient(135deg, #f0492e 0%, #d03a1f 100%)" }}
             >
               <h3 className="text-2xl font-semibold mb-3">¿Listo para poner a Dios primero?</h3>
-              <p className="text-white/80 mb-6">FocusGod sale muy pronto. Apúntate y te avisamos el día del lanzamiento.</p>
+              <p className="text-white/80 mb-6">Descarga FocusGod gratis en el App Store y empieza hoy.</p>
               <a
                 href={CTA_HREF}
                 {...CTA_PROPS}

@@ -69,7 +69,7 @@ const sections: { title: string; body: React.ReactNode }[] = [
     title: "6. Lista de espera de la web",
     body: (
       <>
-        <p>Si te apuntas en <strong>focusgodapp.com/app</strong> para que te avisemos cuando salga la app, guardamos tu <strong>nombre</strong>, tu <strong>email</strong>, si usas <strong>iPhone o Android</strong>, la fecha y desde qué enlace llegaste.</p>
+        <p>Si te apuntaste en <strong>focusgodapp.com/app</strong> para que te avisáramos cuando saliera la app, guardamos tu <strong>nombre</strong>, tu <strong>email</strong>, si usas <strong>iPhone o Android</strong>, la fecha y desde qué enlace llegaste.</p>
         <p>Solo lo usamos para avisarte del lanzamiento y contarte novedades de FocusGod. Se guarda en una hoja de cálculo de Google (Google Sheets) a la que solo accedemos nosotros, y podemos usar un servicio de envío de emails para escribirte. No lo vendemos ni lo compartimos con nadie más.</p>
         <p>Cada email que te enviemos incluye un enlace para darte de baja. También puedes pedirnos que borremos tus datos escribiéndonos.</p>
       </>

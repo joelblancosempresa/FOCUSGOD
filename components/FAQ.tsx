@@ -1,7 +1,7 @@
 const faqs = [
   {
-    q: "¿Cuándo sale FocusGod?",
-    a: "Está en la revisión final de Apple. Apúntate a la lista y te avisamos el mismo día que se pueda descargar.",
+    q: "¿Dónde descargo FocusGod?",
+    a: "En el App Store, para iPhone. Descargarla es gratis.",
   },
   {
     q: "¿Y si un día no puedo orar o no tengo mi Biblia?",
@@ -25,7 +25,7 @@ const faqs = [
   },
   {
     q: "¿Estará para Android?",
-    a: "Sí. Primero sale en iPhone y Android llega en la segunda fase, que ya está en marcha. Apúntate eligiendo Android y te avisamos el día que salga.",
+    a: "Sí. Ahora está en iPhone y Android llega en la segunda fase, que ya está en marcha.",
   },
 ];
 

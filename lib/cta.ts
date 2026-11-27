@@ -1,9 +1,8 @@
-// Mientras la app está en revisión, todos los botones llevan a la lista de espera.
-// El día del lanzamiento: CTA_HREF = enlace del App Store, CTA_LABEL = "Descargar gratis"
-// y CTA_NOTE = "3 días gratis · Cancela cuando quieras".
-export const CTA_HREF = "/app";
-export const CTA_LABEL = "Avísame cuando salga";
-export const CTA_NOTE = "Sé de los primeros. Te avisamos el día que salga.";
+// Todos los botones llevan al App Store. Enlace sin país: Apple abre la tienda del país de cada persona.
+export const APP_STORE_URL = "https://apps.apple.com/app/id6796825429";
+export const CTA_HREF = APP_STORE_URL;
+export const CTA_LABEL = "Descargar gratis";
+export const CTA_NOTE = "Gratis en el App Store para iPhone.";
 
 export const CTA_PROPS = CTA_HREF.startsWith("http")
   ? { target: "_blank", rel: "noopener noreferrer" }
