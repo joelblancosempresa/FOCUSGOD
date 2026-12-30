@@ -30,8 +30,22 @@ const sections: { title: string; body: React.ReactNode }[] = [
     ),
   },
   {
-    title: "2. Lo único que la app envía a nuestro servidor",
-    body: <p>Si escribes un código de recomendación antes de suscribirte, la app pregunta a nuestro servidor si ese código existe. Se envía <strong>solo el código</strong>: ni quién lo escribe, ni su correo, ni ningún identificador.</p>,
+    title: "2. Lo que la app envía a nuestro servidor",
+    body: (
+      <>
+        <p>Dos cosas, y las dos las decides tú:</p>
+        <p><strong>El código de recomendación.</strong> Si escribes uno antes de suscribirte, la app pregunta a nuestro servidor si ese código existe. Se envía <strong>solo el código</strong>: ni quién lo escribe, ni su correo, ni ningún identificador.</p>
+        <p><strong>Los mensajes que nos escribes.</strong> FocusGod tiene un chat con el fundador. Si escribes en él, enviamos a nuestro servidor:</p>
+        <ul>
+          <li>El texto de tu mensaje.</li>
+          <li>El nombre que pusiste al empezar a usar la app, si pusiste uno. Sirve para contestarte por tu nombre y no como a un ticket.</li>
+          <li>El idioma de la app y el país configurado en tu iPhone, para contestarte en tu idioma.</li>
+          <li>La versión de la app y un identificador aleatorio de la conversación, que genera tu teléfono y no está ligado a tu nombre real, tu correo ni tu cuenta de Apple.</li>
+        </ul>
+        <p>Si nunca escribes en el chat, <strong>no se envía nada de esto</strong>. El nombre no se usa para publicidad ni para rastrearte, y no se comparte con nadie.</p>
+        <p>Si has dado permiso para las notificaciones, guardamos además el identificador que Apple asigna a tu iPhone, para poder avisarte cuando te contestamos. Ese identificador no dice quién eres.</p>
+      </>
+    ),
   },
   {
     title: "3. Datos de compra",
@@ -77,11 +91,11 @@ const sections: { title: string; body: React.ReactNode }[] = [
   },
   {
     title: "7. Base legal",
-    body: <p>Tratamos los datos de compra y de suscripción porque son necesarios para darte el servicio que contratas (ejecución del contrato) y, para mejorar la pantalla de suscripción, por interés legítimo. Los datos de los afiliados, porque son necesarios para el acuerdo de afiliación y para pagar sus comisiones. Los datos de la lista de espera, porque nos das tu consentimiento al apuntarte, y puedes retirarlo cuando quieras.</p>,
+    body: <p>Tratamos los datos de compra y de suscripción porque son necesarios para darte el servicio que contratas (ejecución del contrato) y, para mejorar la pantalla de suscripción, por interés legítimo. Los datos de los afiliados, porque son necesarios para el acuerdo de afiliación y para pagar sus comisiones. Los datos de la lista de espera, porque nos das tu consentimiento al apuntarte, y puedes retirarlo cuando quieras. Los mensajes que nos escribes y lo que va con ellos (nombre, idioma y país), porque son necesarios para atenderte cuando eres tú quien pide ayuda.</p>,
   },
   {
     title: "8. Conservación",
-    body: <p>Los datos de compra y de afiliados se conservan mientras sean necesarios para gestionar las suscripciones y las comisiones, y para cumplir nuestras obligaciones legales y contables. RevenueCat y Superwall conservan sus datos según sus propias políticas. Los datos del dispositivo se conservan hasta que borras la app. Los de la lista de espera, hasta que te des de baja o nos pidas borrarlos.</p>,
+    body: <p>Los datos de compra y de afiliados se conservan mientras sean necesarios para gestionar las suscripciones y las comisiones, y para cumplir nuestras obligaciones legales y contables. RevenueCat y Superwall conservan sus datos según sus propias políticas. Los datos del dispositivo se conservan hasta que borras la app. Los de la lista de espera, hasta que te des de baja o nos pidas borrarlos. Los mensajes del chat se conservan mientras la conversación siga teniendo sentido para atenderte, y puedes pedirnos que los borremos cuando quieras.</p>,
   },
   {
     title: "9. Tus derechos",
