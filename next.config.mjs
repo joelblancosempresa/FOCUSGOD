@@ -1,8 +1,8 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  // La antigua lista de espera ahora lleva directamente a la app.
-  async redirects() {
-    return [{ source: "/app", destination: "https://apps.apple.com/app/id6796825429", permanent: false }];
-  },
+  // Web estática (Render Static Site). La redirección de /app está en render.yaml.
+  output: "export",
+  trailingSlash: true,
+  images: { unoptimized: true },
 };
 export default nextConfig;
