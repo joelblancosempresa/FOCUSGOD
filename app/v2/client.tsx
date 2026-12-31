@@ -1,0 +1,154 @@
+"use client";
+import { useEffect, useRef, useState } from "react";
+import { CTA_HREF, CTA_PROPS } from "@/lib/cta";
+
+/* eslint-disable @typescript-eslint/no-explicit-any */
+
+const LINKS = [
+  { href: "/blog", label: "Blog" },
+  { href: "/download", label: "La app" },
+  { href: "/about", label: "Nosotros" },
+  { href: "/soporte", label: "Soporte" },
+];
+
+export function Nav({ home }: { home: string }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <>
+      <header className="fg2-nav">
+        <div className="fg2-nav__bar">
+          <a href={home} className="fg2-logo" aria-label="FocusGod">
+            <img src="/app-icon-vela.png" alt="" />
+            FocusGod
+          </a>
+          <nav className="fg2-nav__links">
+            {LINKS.map((l) => <a key={l.href} href={l.href}>{l.label}</a>)}
+          </nav>
+          <div className="fg2-nav__right">
+            <a href={CTA_HREF} {...CTA_PROPS} className="fg2-btn fg2-btn--sm">Descargar</a>
+            <button className="fg2-burger" aria-label={open ? "Cerrar menú" : "Abrir menú"} aria-expanded={open} onClick={() => setOpen(!open)}>
+              {open ? (
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M6 6l12 12M18 6L6 18" /></svg>
+              ) : (
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+              )}
+            </button>
+          </div>
+        </div>
+      </header>
+      {open && (
+        <div className="fg2-menu" onClick={() => setOpen(false)}>
+          <a href={home}>Inicio</a>
+          {LINKS.map((l) => <a key={l.href} href={l.href}>{l.label}</a>)}
+          <a href={CTA_HREF} {...CTA_PROPS} className="fg2-btn">Descargar gratis</a>
+        </div>
+      )}
+    </>
+  );
+}
+
+// Carga un script una sola vez; quien llegue después espera a la misma carga.
+const loading: Record<string, Promise<void>> = {};
+function load(src: string) {
+  return (loading[src] ??= new Promise<void>((res, rej) => {
+    const s = document.createElement("script");
+    s.src = src; s.onload = () => res(); s.onerror = rej;
+    document.head.appendChild(s);
+  }));
+}
+
+// Velas de colores desenfocadas a los lados, como el banner del App Store (el color lo pone el CSS).
+const SIDES = ["morada", "roja", "azul", "verde"];
+
+// Una vela animada suelta (escena de "Tu vela").
+export function Candle({ className }: { className?: string }) {
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    let a: any; let dead = false;
+    (async () => {
+      await load("https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js");
+      await load("/v2/vela.js");
+      const w = window as any;
+      if (dead || !ref.current || !w.lottie || !w.VELA) return;
+      a = w.lottie.loadAnimation({ container: ref.current, renderer: "svg", loop: true, autoplay: true, animationData: w.VELA });
+    })();
+    return () => { dead = true; a?.destroy(); };
+  }, []);
+  return <div className={className} ref={ref} />;
+}
+
+export function HeroCandles() {
+  const main = useRef<HTMLDivElement>(null);
+  const sides = useRef<(HTMLDivElement | null)[]>([]);
+  useEffect(() => {
+    let anims: any[] = [];
+    let dead = false;
+    (async () => {
+      await load("https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js");
+      await load("/v2/vela.js");
+      const w = window as any;
+      if (dead || !w.lottie || !w.VELA) return;
+      const mk = (el: HTMLElement | null, data: any, delay: number) => {
+        if (!el) return;
+        const a = w.lottie.loadAnimation({ container: el, renderer: "svg", loop: true, autoplay: false, animationData: data });
+        a.addEventListener("DOMLoaded", () => { a.goToAndPlay(delay, true); });
+        anims.push(a);
+      };
+      mk(main.current, w.VELA, 0);
+      SIDES.forEach((_, i) => mk(sides.current[i], w.VELA, 60 + i * 37));
+    })();
+    return () => { dead = true; anims.forEach((a) => a.destroy()); anims = []; };
+  }, []);
+  return (
+    <div className="fg2-candles" aria-hidden="true">
+      {SIDES.map((c, i) => (
+        <div key={c} className={`c-side c-side--${i}`} ref={(el) => { sides.current[i] = el; }} />
+      ))}
+      <div className="c-main" ref={main} />
+    </div>
+  );
+}
+
+// Sección fija: las cifras cambian según cuánto has bajado dentro de ella.
+export function Saved({ items }: { items: { big: string; small: string }[] }) {
+  const ref = useRef<HTMLElement>(null);
+  const [i, setI] = useState(0);
+  useEffect(() => {
+    const on = () => {
+      const el = ref.current; if (!el) return;
+      const r = el.getBoundingClientRect();
+      const p = Math.min(0.999, Math.max(0, -r.top / (r.height - innerHeight)));
+      setI(Math.floor(p * items.length));
+    };
+    on(); addEventListener("scroll", on, { passive: true });
+    return () => removeEventListener("scroll", on);
+  }, [items.length]);
+  return (
+    <section className="fg2-saved" ref={ref}>
+      <div className="fg2-saved__sticky">
+        <h2 className="fg2-h2">Una hora menos de móvil<br />al día es…</h2>
+        <div className="fg2-saved__nums">
+          {items.map((it, k) => (
+            <div key={k} className={`fg2-saved__num${k === i ? " is-on" : ""}`} aria-hidden={k !== i}>
+              <span className="fg2-saved__big">{it.big}</span>
+              <span className="fg2-saved__small">{it.small}</span>
+            </div>
+          ))}
+        </div>
+        <p className="fg2-saved__note">*Cálculo: una hora al día durante 60 años son 21.900 horas, unos 2,5 años.</p>
+      </div>
+    </section>
+  );
+}
+
+// Hace aparecer suavemente los bloques .fg2-rise al entrar en pantalla.
+export function Reveal() {
+  useEffect(() => {
+    const io = new IntersectionObserver((es) => es.forEach((e) => {
+      if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); }
+    }), { rootMargin: "0px 0px -10% 0px" });
+    document.querySelectorAll(".fg2-rise").forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, []);
+  return null;
+}

@@ -16,6 +16,8 @@ export const metadata: Metadata = {
     type: "website",
     url: "https://focusgodapp.com",
   },
+  // Aviso de Safari en iPhone (arriba del todo) para abrir o descargar la app del App Store.
+  itunes: { appId: "6796825429" },
   twitter: {
     card: "summary_large_image",
     title: "FocusGod — Crece cada día en tu relación con Dios",
