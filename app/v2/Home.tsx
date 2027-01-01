@@ -97,7 +97,7 @@ function SceneOjos() {
   );
 }
 
-export default function Home({ dark = false }: { dark?: boolean }) {
+export default function Home({ dark = false, app = false }: { dark?: boolean; app?: boolean }) {
   const people = [
     <div key="joel" className="fg2-person">
       <img src="/ilus/onb-joel.jpg" alt="Joel Blanco" />
@@ -108,7 +108,7 @@ export default function Home({ dark = false }: { dark?: boolean }) {
   const reviews = Array.from({ length: 6 }, (_, i) => <div key={i} className="fg2-review fg2-tbd">Reseña</div>);
 
   return (
-    <div className={dark ? "fg2 fg2--dark" : "fg2"}>
+    <div className={`fg2${dark ? " fg2--dark" : ""}${app ? " fg2--app" : ""}`}>
       <Nav home={dark ? "/v3" : "/v2"} />
       <Reveal />
 

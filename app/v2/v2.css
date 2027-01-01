@@ -421,3 +421,10 @@
 .fg2--dark .fg2-press img { filter: brightness(0) invert(1); opacity: 0.75; }
 .fg2--dark .fg2-end::before { background: linear-gradient(180deg, #040404 0%, rgba(4, 4, 4, 0.55) 30%, rgba(4, 4, 4, 0.1) 60%, #040404 100%); }
 .fg2--dark .fg2-end h2 { color: #fff; }
+
+/* Oscuro con el fondo de la app (#131F24, C.oscuro) en vez de negro puro: /v4 */
+.fg2--app { --cream: #131F24; background: #131F24; }
+.fg2--app .fg2-menu { background: rgba(19, 31, 36, 0.96); }
+.fg2--app .fg2-hero { background: radial-gradient(120% 60% at 50% 100%, #4a3418 0%, #22261f 45%, #131F24 80%); }
+.fg2--app .fg2-gems { background: radial-gradient(120% 70% at 50% 30%, #3a2c16 0%, #1c2420 45%, #131F24 100%); }
+.fg2--app .fg2-end::before { background: linear-gradient(180deg, #131F24 0%, rgba(19, 31, 36, 0.55) 30%, rgba(19, 31, 36, 0.1) 60%, #131F24 100%); }
