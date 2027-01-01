@@ -18,7 +18,7 @@ export function Nav({ home }: { home: string }) {
       <header className="fg2-nav">
         <div className="fg2-nav__bar">
           <a href={home} className="fg2-logo" aria-label="FocusGod">
-            <img src="/app-icon-vela.png" alt="" />
+            <img src="/logo-vela.png" alt="" />
             FocusGod
           </a>
           <nav className="fg2-nav__links">
@@ -57,23 +57,59 @@ function load(src: string) {
   }));
 }
 
-// Velas de colores desenfocadas a los lados, como el banner del App Store (el color lo pone el CSS).
+// Las llamas de la app (FGLlama en FGSkins.swift): el degradado de la llama, de dentro hacia fuera.
+export const LLAMAS: Record<string, string[] | null> = {
+  dorada: null,
+  roja: ["FFF1CC", "FFC06A", "FF5A2B", "A8120A"],
+  morada: ["FBF4FF", "D9B8FF", "9A5CE8", "4B1FC2"],
+  azul: ["F4FBFF", "BDE6FF", "5BB5F2", "1557C0"],
+  verde: ["FBFFEA", "DDF6A8", "7FD05C", "268544"],
+  blanca: ["FFFFFF", "FFF8DC", "FFD966", "F0A91E"],
+};
+
+// Copia del Lottie con la llama repintada; solo las capas de la llama, como hace la app (FGLottie.pintarLlama).
+function tint(data: any, llama?: string) {
+  const hexes = llama && LLAMAS[llama];
+  if (!hexes) return data;
+  const d = JSON.parse(JSON.stringify(data));
+  const stops = hexes.flatMap((h, i) => [i / (hexes.length - 1), ...[0, 2, 4].map((k) => parseInt(h.slice(k, k + 2), 16) / 255)]);
+  const walk = (o: any) => {
+    if (Array.isArray(o)) return o.forEach(walk);
+    if (!o || typeof o !== "object") return;
+    if (o.ty === "gf" && o.g) { const k = o.g.k.k; o.g.k.k = [...stops, ...k.slice(o.g.p * 4)]; o.g.p = hexes.length; }
+    Object.values(o).forEach(walk);
+  };
+  // Lottie, al cargar, copia las capas del precomp dentro de la capa que lo usa: se buscan en todo el árbol.
+  const find = (o: any) => {
+    if (Array.isArray(o)) return o.forEach(find);
+    if (!o || typeof o !== "object") return;
+    if (/^Shape Layer 14[89]$/.test(o.nm) && o.shapes) walk(o.shapes);
+    else Object.values(o).forEach(find);
+  };
+  find(d);
+  return d;
+}
+
+// Velas de colores desenfocadas a los lados, como el banner del App Store.
 const SIDES = ["morada", "roja", "azul", "verde"];
 
-// Una vela animada suelta (escena de "Tu vela").
-export function Candle({ className }: { className?: string }) {
+// Una vela animada suelta. Solo se mueve mientras está en pantalla.
+export function Candle({ className, llama }: { className?: string; llama?: string }) {
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    let a: any; let dead = false;
+    let a: any; let dead = false; let io: IntersectionObserver | undefined;
     (async () => {
       await load("https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js");
       await load("/v2/vela.js");
       const w = window as any;
       if (dead || !ref.current || !w.lottie || !w.VELA) return;
-      a = w.lottie.loadAnimation({ container: ref.current, renderer: "svg", loop: true, autoplay: true, animationData: w.VELA });
+      a = w.lottie.loadAnimation({ container: ref.current, renderer: "svg", loop: true, autoplay: false, animationData: tint(w.VELA, llama) });
+      a.goToAndStop(Math.floor(Math.random() * 90), true);
+      io = new IntersectionObserver(([e]) => (e.isIntersecting ? a.play() : a.pause()));
+      io.observe(ref.current);
     })();
-    return () => { dead = true; a?.destroy(); };
-  }, []);
+    return () => { dead = true; io?.disconnect(); a?.destroy(); };
+  }, [llama]);
   return <div className={className} ref={ref} />;
 }
 
@@ -95,7 +131,7 @@ export function HeroCandles() {
         anims.push(a);
       };
       mk(main.current, w.VELA, 0);
-      SIDES.forEach((_, i) => mk(sides.current[i], w.VELA, 60 + i * 37));
+      SIDES.forEach((c, i) => mk(sides.current[i], tint(w.VELA, c), 60 + i * 37));
     })();
     return () => { dead = true; anims.forEach((a) => a.destroy()); anims = []; };
   }, []);

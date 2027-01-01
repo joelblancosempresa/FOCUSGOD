@@ -41,7 +41,7 @@ const POSTS = [
   { slug: "pantalla-antes-de-dormir-fe", title: "Pantalla antes de dormir: el enemigo silencioso de tu fe" },
 ];
 
-const GEMS = [0, 1, 2, 3, 4].map((n) => ({ src: `/v2/vela-n${n}.png`, name: `Nivel ${n + 1}` }));
+const GEMS = ["dorada", "roja", "morada", "azul", "verde", "blanca"];
 
 const COLS = [
   { h: "Producto", l: [["Descargar para iPhone", CTA_HREF], ["La app", "/download"], ["Cómo funciona", "/download"]] },
@@ -98,7 +98,7 @@ export default function Home({ dark = false, app = false }: { dark?: boolean; ap
 
   return (
     <div className={`fg2${dark ? " fg2--dark" : ""}${app ? " fg2--app" : ""}`}>
-      <Nav home={app ? "/v4" : dark ? "/v3" : "/v2"} />
+      <Nav home={app ? "/" : dark ? "/v3" : "/v2"} />
       <Reveal />
 
       {/* 1 · Hero */}
@@ -108,7 +108,7 @@ export default function Home({ dark = false, app = false }: { dark?: boolean; ap
         <div className="fg2-hero__content">
           <h1 className="fg2-h1">Pon a Dios <b>primero.</b><br /><b>Cada día.</b></h1>
           <p className="fg2-hero__sub">FocusGod te ayuda a buscar a Dios cada día y a crecer en tu relación con Él. El móvil puede esperar.</p>
-          <a href={CTA_HREF} {...CTA_PROPS} className="fg2-btn fg2-btn--lg fg2-hero__cta">Descargar gratis</a>
+          <a href={CTA_HREF} {...CTA_PROPS} className="fg2-btn fg2-btn--lg fg2-hero__cta">Descargar gratis<i aria-hidden="true" /><i aria-hidden="true" /></a>
           <div className="fg2-platforms">
             <span><Apple /> iPhone</span>
             <span className="is-soon">Android, muy pronto</span>
@@ -167,14 +167,14 @@ export default function Home({ dark = false, app = false }: { dark?: boolean; ap
 
       {/* 7 · Velas (en Opal, las gemas) */}
       <section className="fg2-gems">
-        {[["4%", "8%", 4, "0s"], ["78%", "2%", 3, "1.5s"], ["-2%", "34%", 2, "3s"], ["84%", "30%", 4, "2s"]].map(([l, t, n, d], i) => (
-          <img key={i} className="fg2-gems__float" src={`/v2/vela-n${n}.png`} alt="" style={{ left: l as string, top: t as string, animationDelay: d as string }} />
+        {[["2%", "6%", "morada", "0s"], ["74%", "1%", "azul", "1.5s"], ["-4%", "30%", "roja", "3s"], ["80%", "27%", "verde", "2s"]].map(([l, t, c, d]) => (
+          <div key={c} className="fg2-gems__float" style={{ left: l, top: t, animationDelay: d }}><Candle llama={c} /></div>
         ))}
         <h2 className="fg2-h2 fg2-h2--grad">Una vela para cada<br /><b>momento con Dios.</b></h2>
         <div className="fg2-marquee">
           <div className="fg2-marquee__track">
-            {[...GEMS, ...GEMS, ...GEMS, ...GEMS].map((g, i) => (
-              <div key={i} className="fg2-gem"><img src={g.src} alt="" /><span>{g.name}</span></div>
+            {[...GEMS, ...GEMS].map((g, i) => (
+              <div key={i} className="fg2-gem"><Candle llama={g} className="fg2-gem__candle" /><span>{g[0].toUpperCase() + g.slice(1)}</span></div>
             ))}
           </div>
         </div>
@@ -231,14 +231,14 @@ export default function Home({ dark = false, app = false }: { dark?: boolean; ap
         <div style={{ paddingTop: 72 }}>
           <h2>Empieza con un bloqueo.</h2>
           <p>Gratis en el App Store para iPhone.</p>
-          <a href={CTA_HREF} {...CTA_PROPS} className="fg2-btn fg2-btn--lg">Descargar gratis</a>
+          <a href={CTA_HREF} {...CTA_PROPS} className="fg2-btn fg2-btn--lg">Descargar gratis<i aria-hidden="true" /><i aria-hidden="true" /></a>
         </div>
       </section>
 
       {/* 12 · Pie */}
       <footer className="fg2-foot fg2-wrap--n">
         <div className="fg2-foot__top">
-          <a href={dark ? "/v3" : "/v2"} className="fg2-logo" style={{ color: "var(--ink)" }}><img src="/app-icon-vela.png" alt="" />FocusGod</a>
+          <a href={app ? "/" : dark ? "/v3" : "/v2"} className="fg2-logo" style={{ color: "var(--ink)" }}><img src="/logo-vela.png" alt="" />FocusGod</a>
           <span>© 2026 FocusGod. Todos los derechos reservados.</span>
         </div>
         <div className="fg2-cols">
