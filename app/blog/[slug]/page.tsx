@@ -1,8 +1,6 @@
-import Navbar from "@/components/Navbar";
-import { CTA_HREF, CTA_PROPS, CTA_LABEL } from "@/lib/cta";
+/* eslint-disable @next/next/no-img-element */
 import { BLOG_IMAGES } from "@/lib/blog-images";
-import Footer from "@/components/Footer";
-import Link from "next/link";
+import Shell, { Go } from "../../v2/Shell";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 
@@ -380,97 +378,40 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
     .split("\n\n")
     .filter(Boolean);
 
+  const more = Object.entries(posts).filter(([k]) => k !== slug).sort((a, b) => +(b[1].category === post.category) - +(a[1].category === post.category)).slice(0, 2);
+
   return (
-    <>
-      <Navbar />
-      <main className="pt-14">
-        <article className="max-w-2xl mx-auto px-6 py-16">
-          <div className="mb-8">
-            <div className="flex items-center gap-3 mb-4">
-              <span className="bg-blue text-white text-xs font-bold px-3 py-1 rounded-full">
-                {post.category}
-              </span>
-              <span className="text-ink3 text-sm">{post.date}</span>
-            </div>
-            <h1 className="text-3xl sm:text-4xl font-semibold text-ink leading-snug mb-6">
-              {post.title}
-            </h1>
-            {BLOG_IMAGES[slug] && (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img src={BLOG_IMAGES[slug]} alt="" style={{ display: "block", width: "100%", height: "auto", borderRadius: "20px", marginBottom: "28px" }} />
-            )}
-            <div className="h-px bg-black/10" />
-          </div>
-
-          <div className="prose-custom">
-            {paragraphs.map((p, i) => {
-              if (p.startsWith("**") && p.endsWith("**")) {
-                return (
-                  <h2 key={i} className="text-xl font-semibold text-ink mt-8 mb-3">
-                    {p.replace(/\*\*/g, "")}
-                  </h2>
-                );
-              }
-              if (p.startsWith("- ")) {
-                return (
-                  <ul key={i} className="list-disc pl-5 mb-4 space-y-1">
-                    {p.split("\n").map((item, j) => (
-                      <li key={j} className="text-ink2 leading-relaxed">
-                        {item.replace(/^- /, "")}
-                      </li>
-                    ))}
-                  </ul>
-                );
-              }
-              if (p.startsWith('"') || p.includes("— ")) {
-                return (
-                  <blockquote key={i} className="border-l-4 border-blue pl-5 my-6 italic text-ink2 text-lg leading-relaxed">
-                    {p}
-                  </blockquote>
-                );
-              }
-              const parts = p.split(/(\*\*[^*]+\*\*)/g);
-              return (
-                <p key={i} className="text-ink2 leading-relaxed mb-4 text-[1.05rem]">
-                  {parts.map((part, j) =>
-                    part.startsWith("**") ? (
-                      <strong key={j} className="font-bold text-ink">
-                        {part.replace(/\*\*/g, "")}
-                      </strong>
-                    ) : (
-                      part
-                    )
-                  )}
-                </p>
-              );
-            })}
-          </div>
-
-          <div className="mt-12 pt-8 border-t border-black/10">
-            <div
-              className="rounded-3xl px-8 py-10 text-center text-white"
-              style={{ background: "linear-gradient(135deg, #f0492e 0%, #d03a1f 100%)" }}
-            >
-              <h3 className="text-2xl font-semibold mb-3">¿Listo para poner a Dios primero?</h3>
-              <p className="text-white/80 mb-6">Descarga FocusGod gratis en el App Store y empieza hoy.</p>
-              <a
-                href={CTA_HREF}
-                {...CTA_PROPS}
-                className="inline-block bg-white text-blue font-semibold px-8 py-4 rounded-2xl hover:opacity-90 transition-opacity"
-              >
-                {CTA_LABEL}
-              </a>
-            </div>
-          </div>
-
-          <div className="mt-8">
-            <Link href="/blog" className="text-blue font-semibold text-sm hover:underline">
-              ← Volver al blog
-            </Link>
-          </div>
-        </article>
-      </main>
-      <Footer />
-    </>
+    <Shell narrow>
+      <article>
+        <div className="fg2-crumb"><a href="/blog">Blog</a>/<span className="fg2-tag">{post.category}</span></div>
+        <h1>{post.title}</h1>
+        <p className="fg2-pg__meta">{post.date}</p>
+        {BLOG_IMAGES[slug] && <div className="fg2-frame"><img src={BLOG_IMAGES[slug]} alt="" /></div>}
+        <div className="fg2-prose">
+          {paragraphs.map((p, i) => {
+            if (p.startsWith("**") && p.endsWith("**")) return <h2 key={i}>{p.replace(/\*\*/g, "")}</h2>;
+            if (p.startsWith("- ")) return <ul key={i}>{p.split("\n").map((item, j) => <li key={j}>{item.replace(/^- /, "")}</li>)}</ul>;
+            if (p.startsWith('"') || p.includes("— ")) return <blockquote key={i}>{p}</blockquote>;
+            return (
+              <p key={i}>
+                {p.split(/(\*\*[^*]+\*\*)/g).map((part, j) => part.startsWith("**") ? <strong key={j}>{part.replace(/\*\*/g, "")}</strong> : part)}
+              </p>
+            );
+          })}
+        </div>
+      </article>
+      <Go title="¿Listo para poner a Dios primero?" />
+      <div className="fg2-block">
+        <h2 className="fg2-t">Sigue leyendo</h2>
+        <div className="fg2-entries fg2-entries--2">
+          {more.map(([k, m]) => (
+            <a key={k} href={`/blog/${k}`} className="fg2-box fg2-entry">
+              <img src={BLOG_IMAGES[k]} alt="" loading="lazy" />
+              <div><small>{m.category}</small><h3>{m.title}</h3><p>{m.date}</p></div>
+            </a>
+          ))}
+        </div>
+      </div>
+    </Shell>
   );
 }

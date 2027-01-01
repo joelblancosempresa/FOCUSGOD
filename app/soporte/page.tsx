@@ -1,6 +1,5 @@
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
 import type { Metadata } from "next";
+import Shell from "../v2/Shell";
 
 export const metadata: Metadata = {
   title: "Soporte — FocusGod",
@@ -26,36 +25,13 @@ const faqs = [
 
 export default function Soporte() {
   return (
-    <>
-      <Navbar />
-      <main className="pt-14">
-
-        <section className="bg-cream py-20 px-6 text-center">
-          <div className="max-w-2xl mx-auto">
-            <p className="text-blue font-bold text-base mb-4">Soporte</p>
-            <h1 className="text-4xl sm:text-5xl font-semibold text-ink leading-[1.1] mb-6">
-              ¿En qué te ayudamos?
-            </h1>
-            <p className="text-ink2 text-lg leading-relaxed mb-8">
-              Escríbenos y te respondemos lo antes posible.
-            </p>
-            <a href={`mailto:${EMAIL}`} className="btn-blue">{EMAIL}</a>
-          </div>
-        </section>
-
-        <section className="bg-bg py-16 px-6">
-          <div className="max-w-2xl mx-auto flex flex-col gap-6">
-            {faqs.map((f) => (
-              <div key={f.q} className="card p-6 sm:p-8">
-                <h2 className="text-lg font-semibold text-ink mb-2">{f.q}</h2>
-                <p className="text-ink2 leading-relaxed">{f.a}</p>
-              </div>
-            ))}
-          </div>
-        </section>
-
-      </main>
-      <Footer />
-    </>
+    <Shell narrow>
+      <h1>¿En qué te ayudamos?</h1>
+      <p className="fg2-pg__lead">Escríbenos y te respondemos lo antes posible.</p>
+      <div className="fg2-chips"><a href={`mailto:${EMAIL}`}>{EMAIL}</a></div>
+      <div className="fg2-legal">
+        {faqs.map((f) => <section key={f.q} className="fg2-box"><div className="fg2-prose"><h2>{f.q}</h2><p>{f.a}</p></div></section>)}
+      </div>
+    </Shell>
   );
 }

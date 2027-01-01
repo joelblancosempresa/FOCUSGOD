@@ -32,6 +32,8 @@ La home está copiada de la estructura y medidas de opalapp.com, con nuestro con
 - `app/v2/Home.tsx` — todas las secciones en orden: portada, cifra que cambia al bajar, cubo «Tu vela», tarjeta «Bloqueos», cubo «Primero, Dios», gente/reseñas (huecos por rellenar), velas de colores, momentos, prensa, blog, final, pie.
 - `app/v2/client.tsx` — piezas con JS: `Nav`, velas Lottie (`Candle`, `HeroCandles`, colores de llama `LLAMAS` iguales que la app), `Saved`, `Reveal`, `HoursCounter` (contador de abajo).
 - `app/v2/HeroSky.tsx` — fondo animado de la portada (shader WebGL): nubes claras a los lados como la cueva de Opal, rayos que bajan desde arriba, estrellas.
+- `app/v2/Shell.tsx` — marco oscuro de las páginas interiores (`/blog`, artículos, `/ciencia`, `/about`, `/download`, `/soporte`, legales) y el pie, también el de la home. El menú está en `client.tsx` (`MENU`).
+- Colores de las tarjetas de los vídeos: `--grad-card` en `v2.css` (oro, naranja y coral). Velas que flotan junto al título: `FLOATS` en `Home.tsx`.
 - `app/v2/v2.css` — todo el estilo. Los bloques `.fg2--dark` / `.fg2--app` son la versión oscura que se usa; al final del archivo están los ajustes más recientes.
 - `components/PhoneScreens.tsx` — móviles animados (`ChooseAppsPhone`, `BibleScanPhone`).
 - Animación de la vela: `public/v2/vela.js` (Lottie). Logo sin fondo: `public/logo-vela.png`.
@@ -41,7 +43,8 @@ La home está copiada de la estructura y medidas de opalapp.com, con nuestro con
 ## Pendiente / datos inventados
 
 - Contador «horas para Dios con FocusGod»: la cifra es inventada (`BASE`, `POR_SEG` en `client.tsx`). Cambiar cuando haya dato real.
-- Testimonios, reseñas y cifras de usuarios: huecos negros (`fg2-tbd`). **No inventar reseñas ni cifras.**
+- Cifras de usuarios (`STATS` en `Home.tsx`, 94/91/89 %): **de ejemplo**, con la nota «Cifras de ejemplo» debajo. No quitar la nota hasta tener datos reales.
+- Testimonios y reseñas: huecos negros (`fg2-tbd`). **No inventar reseñas ni cifras.**
 - Pasar la web al inglés cuando esté acabada (idea: `/en` y redirigir según idioma).
 
 ## Reglas

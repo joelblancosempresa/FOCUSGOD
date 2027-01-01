@@ -1,18 +1,45 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { CTA_HREF, CTA_PROPS } from "@/lib/cta";
+import { CTA_HREF, CTA_PROPS, WHATSAPP_URL } from "@/lib/cta";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
 const LINKS = [
   { href: "/blog", label: "Blog" },
   { href: "/download", label: "La app" },
+  { href: "/ciencia", label: "La ciencia" },
   { href: "/about", label: "Nosotros" },
   { href: "/soporte", label: "Soporte" },
 ];
 
+const MENU: { h: string; l: { t: string; href: string; img?: string; tag?: string }[] }[] = [
+  { h: "Conoce FocusGod", l: [
+    { t: "La app", href: "/download", img: "/ilus/bloqueo-orar-v3.jpg", tag: "Gratis" },
+    { t: "Blog", href: "/blog", img: "/ilus/bloqueo-biblia-v4.jpg" },
+    { t: "La ciencia", href: "/ciencia", img: "/ilus/bloqueo-estudio-v2.jpg" },
+    { t: "Nosotros", href: "/about", img: "/ilus/onb-joel.jpg" },
+    { t: "Comunidad de WhatsApp", href: WHATSAPP_URL },
+  ] },
+  { h: "Cómo funciona", l: [
+    { t: "Tu vela", href: "/#vela" },
+    { t: "Bloqueos", href: "/#bloqueos" },
+    { t: "Primero, Dios", href: "/#primero-dios" },
+  ] },
+  { h: "Ayuda", l: [
+    { t: "Soporte", href: "/soporte" },
+    { t: "Privacidad", href: "/privacidad" },
+    { t: "Términos", href: "/terminos" },
+  ] },
+];
+
 export function Nav({ home }: { home: string }) {
   const [open, setOpen] = useState(false);
+  useEffect(() => {
+    if (!open) return;
+    const esc = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    document.documentElement.style.overflow = "hidden"; addEventListener("keydown", esc);
+    return () => { document.documentElement.style.overflow = ""; removeEventListener("keydown", esc); };
+  }, [open]);
   return (
     <>
       <header className="fg2-nav">
@@ -38,9 +65,18 @@ export function Nav({ home }: { home: string }) {
       </header>
       {open && (
         <div className="fg2-menu" onClick={() => setOpen(false)}>
-          <a href={home}>Inicio</a>
-          {LINKS.map((l) => <a key={l.href} href={l.href}>{l.label}</a>)}
-          <a href={CTA_HREF} {...CTA_PROPS} className="fg2-btn">Descargar gratis</a>
+          <div className="fg2-menu__panel" onClick={(e) => { if (!(e.target as HTMLElement).closest("a")) e.stopPropagation(); }}>
+            {MENU.map((g) => (
+              <section key={g.h}>
+                <h4>{g.h}</h4>
+                {g.l.map((l) => (
+                  <a key={l.t} href={l.href} className={l.img ? "has-img" : undefined} {...(l.href.startsWith("http") ? CTA_PROPS : {})}>
+                    {l.img && <img src={l.img} alt="" />}{l.t}{l.tag && <em>{l.tag}</em>}
+                  </a>
+                ))}
+              </section>
+            ))}
+          </div>
         </div>
       )}
     </>
@@ -206,7 +242,7 @@ export function HoursCounter() {
           ? <i key={i} aria-hidden="true"><u style={{ transform: `translateY(-${+c}em)` }}>{"0123456789".split("").map((d) => <span key={d}>{d}</span>)}</u></i>
           : <span key={i} aria-hidden="true">{c}</span>)}
       </b>
-      horas para Dios con FocusGod
+      horas dedicadas a Dios con FocusGod
     </div>
   );
 }

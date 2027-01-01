@@ -1,5 +1,4 @@
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
+import { Legal } from "../v2/Shell";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -76,40 +75,5 @@ const sections: { title: string; body: React.ReactNode }[] = [
 ];
 
 export default function Terminos() {
-  return (
-    <>
-      <Navbar />
-      <main className="pt-14">
-
-        <section className="bg-cream py-20 px-6 text-center">
-          <div className="max-w-2xl mx-auto">
-            <p className="text-blue font-bold text-base mb-4">Términos de uso</p>
-            <h1 className="text-4xl sm:text-5xl font-semibold text-ink leading-[1.1] mb-6">
-              Las reglas, claras y cortas.
-            </h1>
-            <p className="text-ink2 text-lg leading-relaxed">
-              Lo que aceptas al usar FocusGod: cómo funciona la suscripción, cómo cancelarla y qué puedes esperar de la app.
-            </p>
-            <p className="text-ink3 text-sm mt-6">Última actualización: 15 de octubre de 2026</p>
-          </div>
-        </section>
-
-        <section className="bg-bg py-16 px-6">
-          <div className="max-w-2xl mx-auto flex flex-col gap-6">
-            {sections.map((s) => (
-              <div
-                key={s.title}
-                className="card p-6 sm:p-8 text-ink2 leading-relaxed [&_p]:mb-3 [&_p:last-child]:mb-0 [&_ul]:list-disc [&_ul]:pl-5 [&_ul]:mb-3 [&_li]:mb-2 [&_strong]:text-ink [&_a]:text-blue [&_a]:underline"
-              >
-                <h2 className="text-xl font-semibold text-ink mb-4">{s.title}</h2>
-                {s.body}
-              </div>
-            ))}
-          </div>
-        </section>
-
-      </main>
-      <Footer />
-    </>
-  );
+  return <Legal title="Las reglas, claras y cortas." lead="Lo que aceptas al usar FocusGod: cómo funciona la suscripción, cómo cancelarla y qué puedes esperar de la app." date="15 de octubre de 2026" sections={sections} />;
 }

@@ -1,5 +1,4 @@
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
+import { Legal } from "../v2/Shell";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -116,40 +115,5 @@ const sections: { title: string; body: React.ReactNode }[] = [
 ];
 
 export default function Privacidad() {
-  return (
-    <>
-      <Navbar />
-      <main className="pt-14">
-
-        <section className="bg-cream py-20 px-6 text-center">
-          <div className="max-w-2xl mx-auto">
-            <p className="text-blue font-bold text-base mb-4">Privacidad</p>
-            <h1 className="text-4xl sm:text-5xl font-semibold text-ink leading-[1.1] mb-6">
-              Lo tuyo se queda en tu iPhone.
-            </h1>
-            <p className="text-ink2 text-lg leading-relaxed">
-              FocusGod no tiene cuentas. Tus oraciones, tu lectura y tu racha nunca salen de tu iPhone. Aquí te contamos qué datos trata la app y por qué.
-            </p>
-            <p className="text-ink3 text-sm mt-6">Última actualización: 6 de noviembre de 2026</p>
-          </div>
-        </section>
-
-        <section className="bg-bg py-16 px-6">
-          <div className="max-w-2xl mx-auto flex flex-col gap-6">
-            {sections.map((s) => (
-              <div
-                key={s.title}
-                className="card p-6 sm:p-8 text-ink2 leading-relaxed [&_p]:mb-3 [&_p:last-child]:mb-0 [&_ul]:list-disc [&_ul]:pl-5 [&_ul]:mb-3 [&_li]:mb-2 [&_strong]:text-ink [&_a]:text-blue [&_a]:underline"
-              >
-                <h2 className="text-xl font-semibold text-ink mb-4">{s.title}</h2>
-                {s.body}
-              </div>
-            ))}
-          </div>
-        </section>
-
-      </main>
-      <Footer />
-    </>
-  );
+  return <Legal title="Lo tuyo se queda en tu iPhone." lead="FocusGod no tiene cuentas. Tus oraciones, tu lectura y tu racha nunca salen de tu iPhone. Aquí te contamos qué datos trata la app y por qué." date="6 de noviembre de 2026" sections={sections} />;
 }

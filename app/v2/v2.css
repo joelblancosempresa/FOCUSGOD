@@ -54,14 +54,6 @@
 .fg2-nav__links a:hover { color: var(--ink); }
 .fg2-nav__right { display: flex; align-items: center; gap: 8px; }
 .fg2-burger { width: 40px; height: 40px; display: grid; place-items: center; background: none; border: 0; color: var(--ink); cursor: pointer; }
-.fg2-menu {
-  position: fixed; inset: 0; z-index: 49; background: rgba(250, 245, 236, 0.96);
-  -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px);
-  padding: 110px 28px 40px; display: flex; flex-direction: column; gap: 6px;
-}
-.fg2-menu a { font-size: 32px; line-height: 1.3; font-weight: 600; letter-spacing: -0.03em; padding: 6px 0; }
-.fg2-menu .fg2-btn { margin-top: 24px; font-size: 18px; padding: 16px; }
-
 /* ---------- Píldora fija de abajo (en Opal, el contador de horas) ---------- */
 .fg2-pill {
   position: fixed; z-index: 40; left: 50%; transform: translateX(-50%);
@@ -219,10 +211,14 @@
 /* Bloqueo (dentro de la tarjeta alta) */
 .fg2-rules__time { position: relative; height: 1em; }
 .fg2-rules__time span { position: absolute; left: 0; top: 0; }
-@keyframes fg2-t1 { 0%, 42% { opacity: 1; transform: none; } 50%, 92% { opacity: 0; transform: translateY(-30%); } 100% { opacity: 1; transform: none; } }
-@keyframes fg2-t2 { 0%, 42% { opacity: 0; transform: translateY(30%); } 50%, 92% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateY(30%); } }
-.fg2-rules__time .t1 { animation: fg2-t1 6s ease-in-out infinite; }
-.fg2-rules__time .t2 { animation: fg2-t2 6s ease-in-out infinite; }
+.fg2-rules__time { overflow: hidden; }
+.fg2-rules__msg { display: grid; }
+.fg2-rules__msg span { grid-area: 1 / 1; }
+.fg2-rules .t1, .fg2-rules .t2 { transition: transform 0.7s cubic-bezier(0.3, 0.9, 0.2, 1), opacity 0.25s; }
+.fg2-rules:not(.is-locked) .t1, .fg2-rules.is-locked .t2 { transition-delay: 0.15s; }
+.fg2-rules:not(.is-locked) .t2, .fg2-rules.is-locked .t1 { opacity: 0; }
+.fg2-rules:not(.is-locked) .t2 { transform: translateY(100%); }
+.fg2-rules.is-locked .t1 { transform: translateY(-100%); }
 .fg2-scene--bloqueo { top: 190px; }
 .fg2-scene--bloqueo .sc-phone { left: 50%; top: 30px; width: 74%; max-width: 380px; --x: -50%; --r: 4deg; }
 .fg2-scene--bloqueo .sc-ico { width: 30%; max-width: 150px; }
@@ -413,7 +409,6 @@
   box-shadow: 0 10px 40px rgba(255, 170, 60, 0.18); }
 .fg2--dark .fg2-nav__bar, .fg2--dark .fg2-pill {
   background: rgba(20, 20, 20, 0.62); border-color: rgba(255, 255, 255, 0.08); box-shadow: 0 6px 24px rgba(0, 0, 0, 0.4); }
-.fg2--dark .fg2-menu { background: rgba(4, 4, 4, 0.96); }
 /* La vela brilla en la oscuridad */
 .fg2--dark .fg2-hero { background: radial-gradient(120% 60% at 50% 100%, #3a2410 0%, #160e07 45%, #040404 80%); }
 .fg2--dark .fg2-hero::before { background: none; }
@@ -435,7 +430,6 @@
 
 /* Oscuro con el fondo de la app (#131F24, C.oscuro) en vez de negro puro: /v4 */
 .fg2--app { --cream: #131F24; background: #131F24; }
-.fg2--app .fg2-menu { background: rgba(19, 31, 36, 0.96); }
 .fg2--app .fg2-hero { background: radial-gradient(120% 60% at 50% 100%, #4a3418 0%, #22261f 45%, #131F24 80%); }
 .fg2--app .fg2-gems { background: radial-gradient(120% 70% at 50% 30%, #3a2c16 0%, #1c2420 45%, #131F24 100%); }
 .fg2--app .fg2-end::before { background: linear-gradient(180deg, #131F24 0%, rgba(19, 31, 36, 0.55) 30%, rgba(19, 31, 36, 0.1) 60%, #131F24 100%); }
@@ -543,3 +537,200 @@ html:has(.fg2--app), html:has(.fg2--app) body { background: #000; }
 .fg2--dark .fg2-btn--lg i { top: 59px; }
 .fg2--dark .fg2-btn--lg i:first-of-type { background: #FFE3A3; }
 .fg2--dark .fg2-btn--lg i:last-of-type { background: #FFB870; }
+
+/* ---------- Tarjetas de los vídeos: cristal oscuro con la luz del botón (oro, naranja y coral) saliendo de abajo ---------- */
+.fg2--dark { --grad-card:
+  radial-gradient(75% 62% at 4% 104%, rgba(255, 191, 0, 0.8), transparent 72%),
+  radial-gradient(75% 62% at 98% 104%, rgba(255, 84, 50, 0.85), transparent 72%),
+  radial-gradient(80% 50% at 50% 108%, rgba(255, 145, 40, 0.95), transparent 75%),
+  linear-gradient(180deg, #1b2123 0%, #2a251d 100%); }
+.fg2--dark .fg2-film__screen, .fg2--dark .fg2-rules { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14), 0 20px 60px rgba(255, 130, 40, 0.1); }
+.fg2--dark .sc-glow { opacity: 0.6; }
+/* El móvil de «Primero, Dios», grande y cortado por la tarjeta, como el de «Bloqueos» */
+.fg2--dark .fg2-film__screen:has(.fg2-paso) { aspect-ratio: 334 / 410; }
+.fg2--dark .fg2-paso:not(.fg2-paso--rules) { padding-top: 30px; }
+.fg2--dark .fg2-paso:not(.fg2-paso--rules)::before { display: none; }
+.fg2--dark .fg2-paso:not(.fg2-paso--rules) > div { width: 236px; --s: 0.868; border-width: 6px; border-radius: 41px; -webkit-mask-image: none !important; mask-image: none !important; }
+.fg2--dark .fg2-paso > div { box-shadow: 0 0 0 1.5px #8d8271, 0 24px 60px rgba(0, 0, 0, 0.45) !important; }
+@media (min-width: 900px) {
+  .fg2--dark .fg2-film__screen:has(.fg2-paso) { aspect-ratio: 16 / 9; }
+  .fg2--dark .fg2-paso:not(.fg2-paso--rules) { padding-top: 48px; }
+  .fg2--dark .fg2-paso:not(.fg2-paso--rules) > div { width: 380px; --s: 1.426; border-radius: 62px; }
+}
+
+/* ---------- Cifras (en Opal, 94% / 93% / 90%) ---------- */
+.fg2--dark .fg2-stats { max-width: 340px; padding: 0 20px; border-radius: 36px; background: linear-gradient(180deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.02)); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12); }
+.fg2 .fg2-stats__note { margin-top: 16px; }
+.fg2-stats > div { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 36px 0 34px; }
+.fg2-stats > div + div { border-top: 1px solid var(--line); }
+.fg2-stats b { font-size: 56px; line-height: 1; font-weight: 500; letter-spacing: -0.04em; }
+.fg2-stats span { font-size: 19px; line-height: 24px; font-weight: 500; }
+@media (min-width: 900px) {
+  .fg2--dark .fg2-stats { max-width: 1040px; display: grid; grid-template-columns: repeat(3, 1fr); padding: 20px 0; }
+  .fg2-stats > div + div { border-top: 0; border-left: 1px solid var(--line); }
+  .fg2-stats b { font-size: 80px; }
+}
+
+/* ---------- Menú como el de Opal: un panel bajo la barra, con fotos y por secciones ---------- */
+.fg2-menu { position: fixed; inset: 0; z-index: 49; padding: 86px 16px 16px; background: rgba(250, 245, 236, 0.5);
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); animation: fg2-fade 0.2s ease; }
+.fg2--dark .fg2-menu { background: rgba(0, 0, 0, 0.55); }
+.fg2-menu__panel { max-width: 480px; margin: 0 auto; max-height: 100%; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none;
+  padding: 24px 22px 20px; border-radius: 32px; background: var(--cream); border: 1px solid var(--line); animation: fg2-drop 0.35s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.fg2--dark .fg2-menu__panel { background: #0c1012; border-color: rgba(255, 255, 255, 0.12); }
+.fg2-menu__panel section + section { margin-top: 18px; padding-top: 22px; border-top: 1px solid var(--line); }
+.fg2-menu__panel h4 { margin: 0 0 12px; font-size: 14px; font-weight: 400; color: var(--ink3); }
+.fg2-menu__panel a { display: flex; align-items: center; gap: 15px; min-height: 46px; font-size: 19px; line-height: 24px; font-weight: 600; letter-spacing: -0.02em; }
+.fg2-menu__panel a.has-img { min-height: 68px; }
+.fg2-menu__panel a img { width: 56px; height: 56px; border-radius: 16px; object-fit: cover; }
+.fg2-menu__panel a em { margin-left: auto; font-style: normal; font-size: 14px; font-weight: 500; color: #FFC24D; }
+@keyframes fg2-fade { from { opacity: 0; } }
+@keyframes fg2-drop { from { opacity: 0; transform: translateY(-14px) scale(0.98); } }
+@media (prefers-reduced-motion: reduce) { .fg2-menu, .fg2-menu__panel { animation: none; } }
+
+/* ---------- «Una vela para cada momento» como las gemas de Opal: velas enteras flotando alrededor del título ---------- */
+.fg2 .fg2-gems { padding: 0 0 60px; background: none; overflow: visible; overflow-x: clip; }
+/* El degradado va en el fondo, no en una máscara: así no se come las llamas. Solo se recorta por los lados. */
+.fg2-stage { position: relative; height: 740px; display: flex; align-items: center; justify-content: center; overflow-x: clip; }
+.fg2--dark .fg2-stage { background: linear-gradient(180deg, rgba(36, 24, 48, 0), rgba(36, 24, 48, 0.5) 20%, #241830 42%, #241830 60%, rgba(36, 24, 48, 0.5) 80%, rgba(36, 24, 48, 0)); }
+.fg2-gems .fg2-stage .fg2-h2 { z-index: 2; margin: 0; }
+.fg2-gems__float { --s: 215px; width: var(--s); height: var(--s); aspect-ratio: auto; margin: calc(var(--s) * -0.7) 0 0 calc(var(--s) * -0.5); opacity: 1; filter: none;
+  -webkit-mask-image: none; mask-image: none; animation: fg2-drift var(--t, 14s) ease-in-out infinite; }
+.fg2--dark .fg2-gems__float { filter: none; }
+/* left/top marcan el centro de la vela. Su luz, del color de la llama */
+.fg2-gems__float::before { content: ""; position: absolute; left: 50%; top: 46%; width: 75%; aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%;
+  background: radial-gradient(closest-side, var(--luz), transparent); opacity: 0.4; animation: fg2-luz 3.4s ease-in-out infinite; }
+.fg2-gems__float > div { position: relative; }
+.fg2-gems__float svg, .fg2-gems__float svg * { overflow: visible; clip-path: none; }  /* la animación recorta la base: aquí se ve entera */
+@keyframes fg2-drift {
+  0%, 100% { transform: translate(0, 0) rotate(var(--r)); }
+  25% { transform: translate(var(--dx), -16px) rotate(calc(var(--r) + 7deg)); }
+  50% { transform: translate(0, -28px) rotate(calc(var(--r) - 3deg)); }
+  75% { transform: translate(calc(var(--dx) * -1), -10px) rotate(calc(var(--r) - 8deg)); }
+}
+@keyframes fg2-luz { 50% { opacity: 0.7; } }
+@media (prefers-reduced-motion: reduce) { .fg2-gems__float, .fg2-gems__float::before { animation: none; transform: rotate(var(--r, 0deg)); } }
+@media (min-width: 900px) { .fg2-stage { height: 920px; } .fg2-gems__float { --s: 380px; } }
+
+/* ---------- Páginas interiores (blog, ciencia, nosotros, la app, soporte y legales), con las medidas de Opal ---------- */
+.fg2-pg { max-width: 1180px; margin: 0 auto; padding: 124px 28px 0; }
+.fg2-pg--n { max-width: 760px; }
+.fg2-pg h1, .fg2-pg .fg2-t { font-weight: 600; letter-spacing: -0.035em; text-wrap: balance; padding-bottom: 6px;
+  background: linear-gradient(180deg, #fff 35%, rgba(255, 255, 255, 0.6)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.fg2-pg h1 { font-size: 42px; line-height: 45px; }
+.fg2-pg .fg2-t { font-size: 32px; line-height: 38px; }
+.fg2 .fg2-pg__lead { margin-top: 20px; font-size: 18px; line-height: 28px; color: var(--ink2); max-width: 620px; }
+.fg2-pg__hero--c { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.fg2-pg__hero--c h1 { font-size: 52px; line-height: 54px; }
+.fg2-tag { display: inline-flex; align-items: center; height: 32px; padding: 0 14px; border-radius: 99px; font-size: 14px; font-weight: 500; background: rgba(255, 255, 255, 0.07); border: 1px solid rgba(255, 255, 255, 0.12); }
+.fg2-pg__hero--c .fg2-tag { margin-bottom: 22px; }
+.fg2-pg .fg2-btn--lg { margin-top: 30px; }
+.fg2 .fg2-pg__meta { margin-top: 16px; font-size: 14px; color: var(--ink3); }
+.fg2-pg__img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 32px; margin-top: 52px; }
+.fg2-block { padding-top: 84px; }
+.fg2 .fg2-block > p { margin-top: 16px; font-size: 18px; line-height: 28px; color: var(--ink2); }
+
+.fg2-box { display: block; padding: 24px; border-radius: 30px; background: rgba(255, 255, 255, 0.045); border: 1px solid rgba(255, 255, 255, 0.1); }
+.fg2-tabs { display: flex; gap: 24px; margin: 60px -28px 0; padding: 0 28px; overflow-x: auto; scrollbar-width: none; border-bottom: 1px solid var(--line); }
+.fg2-tabs button { flex: none; padding: 0 0 16px; min-height: 44px; background: none; border: 0; border-bottom: 1.5px solid transparent; color: var(--ink2); font: inherit; font-size: 15px; font-weight: 500; cursor: pointer; }
+.fg2-tabs button[aria-pressed="true"] { color: #fff; border-color: #fff; }
+.fg2-entry { padding: 10px 10px 24px; }
+.fg2-entry img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 21px; }
+.fg2-entry small { display: block; margin: 22px 12px 0; font-size: 12.5px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink2); }
+.fg2-entry h3 { margin: 10px 12px 0; font-size: 22px; line-height: 27px; font-weight: 600; letter-spacing: -0.025em; text-wrap: pretty; }
+.fg2 .fg2-entry p { margin: 10px 12px 0; font-size: 15px; line-height: 22px; color: var(--ink2); }
+.fg2 .fg2-entry p:last-child { margin-top: 16px; font-size: 14px; color: var(--ink3); }
+.fg2-entry--big { margin-top: 28px; }
+.fg2-entry--big h3 { font-size: 30px; line-height: 33px; }
+.fg2-entries { display: grid; gap: 16px; margin-top: 26px; }
+
+.fg2-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 26px; }
+.fg2-chips a { display: inline-flex; align-items: center; height: 44px; padding: 0 16px; border-radius: 99px; font-size: 15px; font-weight: 500; background: rgba(255, 255, 255, 0.08); }
+.fg2-study img { filter: brightness(0) invert(1); opacity: 0.9; height: auto; }
+.fg2-study h3 { margin: 30px 0 26px; font-size: 26px; line-height: 32px; font-weight: 600; letter-spacing: -0.025em; text-wrap: balance; }
+.fg2 .fg2-study p { font-size: 15px; color: var(--ink3); }
+.fg2-study--big { background: linear-gradient(170deg, rgba(255, 175, 70, 0.2), rgba(255, 255, 255, 0.04) 60%); }
+.fg2-study--big h3 { font-size: 34px; line-height: 40px; }
+
+.fg2-crumb { display: flex; align-items: center; gap: 10px; margin-bottom: 24px; font-size: 15px; color: var(--ink3); }
+.fg2-crumb .fg2-tag { color: #fff; }
+.fg2-frame { margin-top: 36px; padding: 8px; border-radius: 28px; background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.1); }
+.fg2-frame img { width: 100%; border-radius: 21px; }
+.fg2-prose { margin-top: 44px; font-size: 18px; line-height: 30px; color: rgba(255, 255, 255, 0.86); }
+.fg2 .fg2-prose p { margin-bottom: 24px; }
+.fg2-prose h2 { padding-top: 24px; margin-bottom: 14px !important; font-size: 26px; line-height: 32px; font-weight: 600; letter-spacing: -0.025em; color: #fff; }
+.fg2-prose ul { margin: 0 0 24px; padding-left: 22px; list-style: disc; }
+.fg2-prose li { margin-bottom: 10px; }
+.fg2-prose strong { color: #fff; }
+.fg2-prose a { color: #FFC24D !important; text-decoration: underline !important; text-underline-offset: 3px; }
+.fg2-prose blockquote { margin: 32px 0; padding-left: 20px; border-left: 2px solid #FFB23E; font-size: 20px; line-height: 31px; color: #fff; }
+.fg2-legal { display: grid; gap: 14px; margin-top: 52px; }
+.fg2-legal .fg2-prose { margin: 0; font-size: 16px; line-height: 26px; }
+.fg2-legal .fg2-prose h2 { padding: 0; font-size: 21px; line-height: 27px; }
+.fg2-legal .fg2-prose > :last-child { margin-bottom: 0; }
+.fg2-legal .fg2-prose p { margin-bottom: 14px; }
+
+.fg2-go { margin-top: 96px; padding: 48px 24px 54px; border-radius: 32px; text-align: center; background: var(--grad-card); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14); }
+.fg2 .fg2-go p { margin-top: 10px; font-size: 17px; line-height: 25px; color: rgba(255, 255, 255, 0.82); }
+.fg2-go .fg2-btn { margin-top: 26px; padding: 15px 28px; font-size: 18px; line-height: 22px; }
+
+/* Secciones de la página «La app», que también usa /v1 en claro: aquí, en oscuro */
+.fg2-reuse section { background: none !important; }
+.fg2-reuse .shrink-0 > [style*="border"] { box-shadow: 0 0 0 1.5px #8d8271, 0 0 80px rgba(255, 150, 50, 0.16) !important; }
+.fg2-reuse .fg-h2 { color: #fff !important; font-weight: 600 !important; letter-spacing: -0.03em !important; }
+.fg2-reuse .fg-lead { color: var(--ink2) !important; }
+.fg2-reuse .marquee > div > div { background: #1c292f !important; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1) !important; }
+.fg2-reuse .marquee p:first-child, .fg2-reuse .grid p { color: #fff !important; }
+.fg2-reuse .marquee p:last-child, .fg2-reuse .grid p:last-child, .fg2-reuse span[style*="border-radius:999px"] { color: var(--ink2) !important; }
+.fg2-reuse span[style*="border-radius:999px"] { border-color: rgba(255, 255, 255, 0.18) !important; }
+
+@media (min-width: 900px) {
+  .fg2-pg { padding-top: 170px; }
+  .fg2-pg h1 { font-size: 64px; line-height: 68px; }
+  .fg2-pg__hero--c h1 { font-size: 84px; line-height: 88px; }
+  .fg2-pg .fg2-t { font-size: 44px; line-height: 50px; }
+  .fg2-pg__img { aspect-ratio: 16 / 9; }
+  .fg2-tabs { margin-inline: 0; padding-inline: 0; justify-content: center; }
+  .fg2-entries { grid-template-columns: repeat(3, 1fr); }
+  .fg2-entries--2 { grid-template-columns: 1fr 1fr; }
+  .fg2-entry--big { display: grid; grid-template-columns: 1.2fr 1fr; align-items: center; padding-bottom: 10px; column-gap: 20px; }
+  .fg2-entry--big img { aspect-ratio: 16 / 10; }
+  .fg2-entry--big h3 { font-size: 38px; line-height: 43px; }
+  .fg2-study--big { grid-column: span 2; }
+}
+
+/* ---------- Móvil de las tarjetas: marco de titanio con botones y entrada en perspectiva ---------- */
+.fg2--dark .fg2-paso > div { border-color: #08090b !important; box-shadow: inset 0 0 0 1px #2c2f33, 0 0 0 1px #4d463c, 0 0 0 3px #b5a68f, 0 0 0 4px #5d5446, 0 30px 70px rgba(0, 0, 0, 0.55) !important; }
+.fg2 .fg2-paso--rules > div { width: 268px; --s: 0.992; border-width: 6px; border-radius: 38px; }
+.fg2--dark .fg2-paso:not(.fg2-paso--rules) > div { border-radius: 33px; }
+.fg2--dark .fg2-paso--rules::before { display: block; top: 0; width: 280px; height: 300px; aspect-ratio: auto; border-radius: 0;
+  background: linear-gradient(#a39580, #6d6252) 0 86px / 4px 22px, linear-gradient(#a39580, #6d6252) 0 128px / 4px 42px, linear-gradient(#a39580, #6d6252) 0 180px / 4px 42px, linear-gradient(#a39580, #6d6252) 100% 146px / 4px 66px; background-repeat: no-repeat; }
+.fg2-rise .fg2-paso { perspective: 1100px; }
+.fg2-rise .fg2-paso > div { transform: translateY(110px) rotateX(28deg) rotateY(-10deg) scale(0.9); transition: transform 1.5s cubic-bezier(0.16, 0.9, 0.2, 1) 0.1s; }
+.fg2-rise.is-in .fg2-paso > div { transform: none; }
+.fg2-rise .fg2-paso--rules::before { opacity: 0; transition: opacity 0.3s 1.3s; }
+.fg2-rise.is-in .fg2-paso--rules::before { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .fg2-rise .fg2-paso > div { transform: none; transition: none; } }
+@media (min-width: 900px) { .fg2 .fg2-paso--rules > div { width: 380px; --s: 1.411; border-width: 8px; border-radius: 54px; } .fg2--dark .fg2-paso:not(.fg2-paso--rules) > div { border-radius: 54px; } .fg2--dark .fg2-paso--rules::before { width: 392px; } }
+
+/* ---------- Laurel y nota, dentro de la portada ---------- */
+.fg2-proof { display: flex; align-items: center; margin-top: 30px; color: rgba(255, 255, 255, 0.88); }
+.fg2-proof__award { display: flex; align-items: center; gap: 4px; padding-right: 18px; border-right: 1px solid rgba(255, 255, 255, 0.2); }
+.fg2-proof__award p { display: flex; flex-direction: column; align-items: center; width: 84px; font-size: 11px; line-height: 14px; }
+.fg2-proof__award b { font-weight: 600; margin-top: 3px; }
+.fg2-proof__rate { padding-left: 18px; }
+.fg2-proof__rate p { display: flex; align-items: center; gap: 8px; }
+.fg2-proof__rate b { font-size: 24px; line-height: 28px; font-weight: 600; }
+.fg2-proof__rate span { font-size: 17px; letter-spacing: 1px; }
+.fg2-proof__rate small { display: block; margin-top: 4px; font-size: 10.5px; line-height: 14px; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255, 255, 255, 0.62); }
+.fg2-proof__link { display: inline-flex; align-items: center; gap: 4px; margin-top: 14px; padding: 8px; font-size: 16px; color: rgba(255, 255, 255, 0.72) !important; }
+
+/* ---------- Tarjetas claras: crema arriba que se difumina en oro, naranja y coral ---------- */
+.fg2--dark .fg2-film__screen, .fg2--dark .fg2-rules { box-shadow: none; background:
+  radial-gradient(85% 60% at 0% 100%, rgba(255, 190, 40, 0.95), rgba(255, 190, 40, 0) 75%),
+  radial-gradient(85% 60% at 100% 96%, rgba(255, 104, 64, 0.9), rgba(255, 104, 64, 0) 75%),
+  radial-gradient(70% 45% at 50% 42%, rgba(255, 205, 120, 0.7), rgba(255, 205, 120, 0) 75%),
+  linear-gradient(180deg, #FDF8EF, #FBE6C0 60%, #FFC98A); }
+
+@media (min-width: 900px) { .fg2 .fg2-scene--vela .sc-candle { bottom: 0; top: auto; margin-bottom: -70px; } }
+@media (max-width: 430px) { .fg2 .fg2-hours { font-size: 14px; } }

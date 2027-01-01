@@ -3,11 +3,12 @@
 // App Store. Vive en /v2 para compararla con la actual; no la indexa Google.
 // Los bloques en negro (.fg2-tbd) son huecos sin contenido real todavía (testimonios, cifras).
 import "./v2.css";
-import { CTA_HREF, CTA_PROPS, WHATSAPP_URL } from "@/lib/cta";
+import { CTA_HREF, CTA_PROPS } from "@/lib/cta";
 import { BLOG_IMAGES } from "@/lib/blog-images";
 import { Candle, HeroCandles, HoursCounter, Nav, Reveal, Saved } from "./client";
 import { ChooseAppsPhone, BibleScanPhone } from "@/components/PhoneScreens";
 import HeroSky from "./HeroSky";
+import { Foot } from "./Shell";
 
 const Apple = () => (
   <svg width="13" height="15" viewBox="0 0 17 20" fill="currentColor" aria-hidden="true"><path d="M14.1 10.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.7-1-2.7-4.1zM11.6 3c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.2.1 2.3-.6 3.1-1.5z" /></svg>
@@ -15,6 +16,29 @@ const Apple = () => (
 const Chev = () => (
   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg>
 );
+
+// Como la fila de premio y nota de Opal. No es un premio: dice dónde está la app. La nota es la real del App Store de España (ene 2027).
+const Laurel = ({ flip = false }: { flip?: boolean }) => (
+  <svg width="22" height="52" viewBox="0 0 22 52" fill="currentColor" aria-hidden="true" style={flip ? { transform: "scaleX(-1)" } : undefined}>
+    {[[17, 5, 35], [11, 11, 15], [7, 19, 0], [6, 28, -18], [9, 37, -38], [15, 45, -60]].map(([x, y, r]) => (
+      <g key={y} transform={`translate(${x} ${y}) rotate(${r})`}><ellipse cx="-2.6" cy="0" rx="2" ry="4.6" transform="rotate(-28)" /><ellipse cx="2.8" cy="1.5" rx="1.7" ry="4" transform="rotate(32)" /></g>
+    ))}
+  </svg>
+);
+const Proof = () => (
+  <>
+    <div className="fg2-proof">
+      <div className="fg2-proof__award"><Laurel /><p><Apple /><b>Disponible en el App Store</b><span>desde 2026</span></p><Laurel flip /></div>
+      <div className="fg2-proof__rate" role="img" aria-label="5,0 de 5 estrellas en el App Store">
+        <p><b>5,0</b><span>★★★★★</span></p><small>En el App Store</small>
+      </div>
+    </div>
+    <a href="#vela" className="fg2-proof__link">Mira cómo funciona <Chev /></a>
+  </>
+);
+
+// ponytail: cifras de ejemplo para ver el diseño. Cambiarlas por una encuesta real y quitar entonces la nota de debajo.
+const STATS = [["94%", "Ora más a menudo"], ["91%", "Se distrae menos"], ["89%", "Se siente más cerca de Dios"]];
 
 const SAVED = [
   { big: "1 hora", small: "al día con Dios" },
@@ -42,19 +66,21 @@ const POSTS = [
   { slug: "pantalla-antes-de-dormir-fe", title: "Pantalla antes de dormir: el enemigo silencioso de tu fe" },
 ];
 
-const GEMS = ["dorada", "roja", "morada", "azul", "verde", "blanca"];
-
-const COLS = [
-  { h: "Producto", l: [["Descargar para iPhone", CTA_HREF], ["La app", "/download"], ["Cómo funciona", "/download"]] },
-  { h: "Nosotros", l: [["Nuestra historia", "/about"], ["Comunidad de WhatsApp", WHATSAPP_URL]] },
-  { h: "Aprende", l: POSTS.map((p) => [p.title, `/blog/${p.slug}`]) },
-  { h: "Comunidad", l: [["Blog", "/blog"], ["WhatsApp", WHATSAPP_URL]] },
-  { h: "Ayuda", l: [["Soporte", "/soporte"], ["Términos", "/terminos"], ["Privacidad", "/privacidad"], ["Web actual", "/"]] },
+// Velas que flotan alrededor del título: centro (x, y), llama, su luz, giro, vaivén y duración.
+const FLOATS = [
+  ["36%", "24%", "roja", "#FF5A2B", "-10deg", "10px", "13s"],
+  ["84%", "27%", "morada", "#9A5CE8", "14deg", "-12px", "16s"],
+  ["9%", "40%", "azul", "#5BB5F2", "20deg", "6px", "15s"],
+  ["91%", "74%", "verde", "#7FD05C", "-16deg", "-6px", "14s"],
+  ["20%", "81%", "dorada", "#FFB23E", "-8deg", "12px", "17s"],
+  ["64%", "86%", "blanca", "#FFE9A8", "9deg", "-10px", "12s"],
 ];
 
-function Film({ label, title, text, children }: { label: string; title: React.ReactNode; text: string; children: React.ReactNode }) {
+const GEMS = ["dorada", "roja", "morada", "azul", "verde", "blanca"];
+
+function Film({ id, label, title, text, children }: { id: string; label: string; title: React.ReactNode; text: string; children: React.ReactNode }) {
   return (
-    <section className="fg2-film fg2-wrap">
+    <section id={id} className="fg2-film fg2-wrap">
       <div className="fg2-rise">
         <div className="fg2-film__screen">{children}</div>
         <div className="fg2-film__text">
@@ -115,6 +141,7 @@ export default function Home({ dark = false, app = false }: { dark?: boolean; ap
             <span><Apple /> iPhone</span>
             <span className="is-soon">Android, muy pronto</span>
           </div>
+          {app && <Proof />}
         </div>
       </section>
 
@@ -123,18 +150,19 @@ export default function Home({ dark = false, app = false }: { dark?: boolean; ap
 
       {/* 3 · La vela */}
       <Film
+        id="vela"
         label="Tu vela"
         title={<>Tu <b>vela crece</b> cada vez<br />que buscas a <b>Dios.</b></>}
         text="Cada vez que oras, lees la Biblia o vas a la iglesia, tu vela suma luz y sube de nivel."
       ><SceneVela /></Film>
 
       {/* 4 · Bloqueos */}
-      <section className="fg2-film fg2-wrap">
+      <section id="bloqueos" className="fg2-film fg2-wrap">
         <div className="fg2-rise">
           <div className="fg2-rules">
             <p className="fg2-label">Bloqueos</p>
             <p className="fg2-rules__time"><span className="t1">6:59</span><span className="t2">7:00</span></p>
-            <p className="fg2-rules__msg"><b>Bloqueado</b> hasta que ores.</p>
+            <p className="fg2-rules__msg"><span className="t1"><b>Tus apps</b> se cierran a las 7:00.</span><span className="t2"><b>Bloqueado</b> hasta que ores.</span></p>
             <div className="fg2-paso fg2-paso--rules"><ChooseAppsPhone /></div>
           </div>
           <div className="fg2-film__text">
@@ -147,6 +175,7 @@ export default function Home({ dark = false, app = false }: { dark?: boolean; ap
 
       {/* 5 · Antes de abrir una app (Autofocus en Opal) */}
       <Film
+        id="primero-dios"
         label="Primero, Dios"
         title={<>¿Abrir Instagram?<br />Antes, habla con Él.</>}
         text="Cuando quieras abrir una app bloqueada, ora con los ojos cerrados o haz una foto a tu Biblia. La cámara no graba nada."
@@ -161,18 +190,20 @@ export default function Home({ dark = false, app = false }: { dark?: boolean; ap
         </div>
         <div className="fg2-marquee"><div className="fg2-marquee__track">{people}{people}</div></div>
         <div className="fg2-wrap--n">
-          <div className="fg2-stats"><div className="fg2-tbd">Cifras de usuarios</div></div>
-          <p className="fg2-stats__note">&nbsp;</p>
+          <div className="fg2-stats">{STATS.map(([n, t]) => <div key={t}><b>{n}</b><span>{t}</span></div>)}</div>
+          <p className="fg2-stats__note">Cifras de ejemplo</p>
         </div>
         <div className="fg2-marquee fg2-marquee--slow"><div className="fg2-marquee__track">{reviews}{reviews}</div></div>
       </section>
 
       {/* 7 · Velas (en Opal, las gemas) */}
       <section className="fg2-gems">
-        {[["2%", "6%", "morada", "0s"], ["74%", "1%", "azul", "1.5s"], ["-4%", "30%", "roja", "3s"], ["80%", "27%", "verde", "2s"]].map(([l, t, c, d]) => (
-          <div key={c} className="fg2-gems__float" style={{ left: l, top: t, animationDelay: d }}><Candle llama={c} /></div>
-        ))}
-        <h2 className="fg2-h2 fg2-h2--grad">Una vela para cada<br /><b>momento con Dios.</b></h2>
+        <div className="fg2-stage">
+          {FLOATS.map(([l, t, c, luz, rot, dx, dur]) => (
+            <div key={c} className="fg2-gems__float" aria-hidden="true" style={{ left: l, top: t, "--luz": luz, "--r": rot, "--dx": dx, "--t": dur } as React.CSSProperties}><Candle llama={c} /></div>
+          ))}
+          <h2 className="fg2-h2 fg2-h2--grad">Una vela para cada<br /><b>momento con Dios.</b></h2>
+        </div>
         <div className="fg2-marquee">
           <div className="fg2-marquee__track">
             {[...GEMS, ...GEMS].map((g, i) => (
@@ -199,7 +230,7 @@ export default function Home({ dark = false, app = false }: { dark?: boolean; ap
       <section className="fg2-section fg2-wrap--n">
         <div className="fg2-head">
           <h2 className="fg2-h2 fg2-h2--grad">La ciencia lo respalda</h2>
-          <a href="/about">Ver todo <Chev /></a>
+          <a href="/ciencia">Ver todo <Chev /></a>
         </div>
         <div className="fg2-press">
           {STUDIES.map((s) => (
@@ -238,20 +269,7 @@ export default function Home({ dark = false, app = false }: { dark?: boolean; ap
       </section>
 
       {/* 12 · Pie */}
-      <footer className="fg2-foot fg2-wrap--n">
-        <div className="fg2-foot__top">
-          <a href={app ? "/" : dark ? "/v3" : "/v2"} className="fg2-logo" style={{ color: "var(--ink)" }}><img src="/logo-vela.png" alt="" />FocusGod</a>
-          <span>© 2026 FocusGod. Todos los derechos reservados.</span>
-        </div>
-        <div className="fg2-cols">
-          {COLS.map((c) => (
-            <div key={c.h}>
-              <h4>{c.h}</h4>
-              {c.l.map(([t, h]) => <a key={t} href={h} {...(h.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}>{t}</a>)}
-            </div>
-          ))}
-        </div>
-      </footer>
+      <Foot home={app ? "/" : dark ? "/v3" : "/v2"} />
 
       {/* Píldora fija (en Opal, el contador de horas) */}
       <HoursCounter />

@@ -3,7 +3,7 @@
 // Las frases resumen lo que dice cada estudio, sin exagerarlo.
 // Logotipos de cada fuente en un mismo gris (como Opal). Cada uno con el tamaño que hace que
 // todos ocupen más o menos la misma superficie, aunque unos sean alargados y otros compactos.
-const LOGO: Record<string, { src: string; h: number; w: number }> = {
+export const LOGO: Record<string, { src: string; h: number; w: number }> = {
   harvard: { src: "/logos/harvard.png", h: 30, w: 119 },
   abs: { src: "/logos/abs.png", h: 16, w: 265 },
   pew: { src: "/logos/pew.png", h: 23, w: 155 },
@@ -14,7 +14,7 @@ const LOGO: Record<string, { src: string; h: number; w: number }> = {
   idc: { src: "/logos/idc.png", h: 34, w: 107 },
 };
 
-const studies = [
+export const studies = [
   { fuente: "harvard", nombre: "Harvard University", frase: "Orar a diario de joven se asocia a ser más feliz de adulto", url: "https://www.hsph.harvard.edu/news/press-releases/religious-upbringing-adult-health/" },
   { fuente: "abs", nombre: "American Bible Society", frase: "Los jóvenes que leen la Biblia tienen la mitad de ansiedad", url: "https://www.baptistpress.com/resource-library/news/gen-z-most-fearful-anxious-but-scripture-halves-anxiety-study-shows/" },
   { fuente: "pew", nombre: "Pew Research Center", frase: "Quienes viven su fe de forma activa son más felices", url: "https://www.pewresearch.org/religion/2019/01/31/religions-relationship-to-happiness-civic-engagement-and-health-around-the-world/" },
