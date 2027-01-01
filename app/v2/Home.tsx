@@ -37,6 +37,9 @@ const Proof = () => (
   </>
 );
 
+// El contador de horas y STATS son inventados: ocultos en la web publicada hasta tener datos reales.
+const CIFRAS_DE_EJEMPLO = false;
+
 // ponytail: cifras de ejemplo para ver el diseño. Cambiarlas por una encuesta real y quitar entonces la nota de debajo.
 const STATS = [["94%", "Ora más a menudo"], ["91%", "Se distrae menos"], ["89%", "Se siente más cerca de Dios"]];
 
@@ -189,10 +192,10 @@ export default function Home({ dark = false, app = false }: { dark?: boolean; ap
           <p className="fg2-people__sub">Personas que usan FocusGod cada día.</p>
         </div>
         <div className="fg2-marquee"><div className="fg2-marquee__track">{people}{people}</div></div>
-        <div className="fg2-wrap--n">
+        {CIFRAS_DE_EJEMPLO && <div className="fg2-wrap--n">
           <div className="fg2-stats">{STATS.map(([n, t]) => <div key={t}><b>{n}</b><span>{t}</span></div>)}</div>
           <p className="fg2-stats__note">Cifras de ejemplo</p>
-        </div>
+        </div>}
         <div className="fg2-marquee fg2-marquee--slow"><div className="fg2-marquee__track">{reviews}{reviews}</div></div>
       </section>
 
@@ -272,7 +275,7 @@ export default function Home({ dark = false, app = false }: { dark?: boolean; ap
       <Foot home={app ? "/" : dark ? "/v3" : "/v2"} />
 
       {/* Píldora fija (en Opal, el contador de horas) */}
-      <HoursCounter />
+      {CIFRAS_DE_EJEMPLO && <HoursCounter />}
     </div>
   );
 }
