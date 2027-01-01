@@ -440,14 +440,12 @@
 .fg2--app .fg2-gems { background: radial-gradient(120% 70% at 50% 30%, #3a2c16 0%, #1c2420 45%, #131F24 100%); }
 .fg2--app .fg2-end::before { background: linear-gradient(180deg, #131F24 0%, rgba(19, 31, 36, 0.55) 30%, rgba(19, 31, 36, 0.1) 60%, #131F24 100%); }
 
-/* Portada de /v4: el fondo de noche de la app a pantalla completa (como la cueva de Opal) y la vela en el camino */
-.fg2--app .fg2-hero { background: #131F24 url(/v2/noche.webp) center 70% / cover no-repeat; }
-.fg2--app .fg2-hero::before { background: linear-gradient(180deg, rgba(19, 31, 36, 0.92) 0%, rgba(19, 31, 36, 0.55) 40%, rgba(19, 31, 36, 0.05) 70%); }
-.fg2--app .fg2-hero__glow { width: 520px; height: 520px; bottom: -14%; opacity: 0.55; mix-blend-mode: screen; }
-.fg2--app .fg2-candles .c-side { display: none; }
-.fg2--app .fg2-candles .c-main { width: 100vw; max-width: 460px; bottom: 0; }
-@media (min-width: 900px) {
-  .fg2--app .fg2-hero { background-position: center 62%; }
-  .fg2--app .fg2-candles .c-main { width: 440px; bottom: -14%; }
+/* Portada de /v4: la de antes (oscura, vela grande) con más velas de colores a los lados, como el banner del App Store */
+@media (max-width: 899px) {
+  .fg2--app .fg2-candles .c-main { width: 100vw; bottom: -10%; }
+  .fg2--app .fg2-candles .c-side--0 { left: -16%; width: 58%; bottom: 2%; filter: hue-rotate(235deg) saturate(1.3) blur(3px); opacity: 0.95; }
+  .fg2--app .fg2-candles .c-side--1 { right: -16%; width: 58%; bottom: 2%; filter: hue-rotate(-28deg) saturate(1.6) blur(3px); opacity: 0.95; }
+  .fg2--app .fg2-candles .c-side--2 { left: -20%; width: 44%; bottom: 26%; filter: hue-rotate(170deg) saturate(1.3) blur(7px); opacity: 0.7; }
+  .fg2--app .fg2-candles .c-side--3 { right: -20%; width: 44%; bottom: 26%; filter: hue-rotate(60deg) saturate(1.3) blur(7px); opacity: 0.7; }
 }
 .fg2--app .fg2-platforms, .fg2--app .fg2-platforms .is-soon { color: rgba(255, 255, 255, 0.78); }
