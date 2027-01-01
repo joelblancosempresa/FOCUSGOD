@@ -36,14 +36,19 @@ void main(){
   vec3 col = mix(vec3(.03, .05, .06), vec3(.36, .3, .2), exp(-dl * 1.6));
   col += warm * exp(-dl * 3.2) * .55;
 
-  // Estrellas muy finas en el hueco
-  vec2 g = gl_FragCoord.xy / 3.; float s = h(floor(g));
-  if (s > .988) col += vec3(1.) * smoothstep(.5, 0., length(fract(g) - .5)) * (.5 + .5 * sin(T * 2. + s * 50.)) * .5 * smoothstep(.3, .8, uv.y);
+  // Estrellas muy finas en el hueco. Cada una con su ritmo y su momento: unas se apagan
+  // mientras otras se encienden, nunca todas a la vez.
+  vec2 g = gl_FragCoord.xy / 3.; vec2 gi = floor(g); float s = h(gi);
+  if (s > .988) {
+    float sp = .3 + h(gi + 3.1) * 1.4, ph = h(gi + 7.7) * 100.;
+    float tw = smoothstep(.25, .85, n(vec2(T * sp + ph, ph)));
+    col += vec3(1.) * smoothstep(.5, 0., length(fract(g) - .5)) * tw * .7 * smoothstep(.3, .8, uv.y);
+  }
 
   // Rayos de luz que bajan desde arriba
   vec2 q = p - src;
-  float ang = atan(q.x, -q.y);
-  float rays = pow(n(vec2(ang * 9. + T * .04, T * .06)), 2.5) + .6 * pow(n(vec2(ang * 23. - T * .03, 7.)), 3.);
+  float ang = atan(q.x, -q.y) + sin(T * .23) * .06 + sin(T * .11 + 1.3) * .04;   // los rayos se mecen
+  float rays = pow(n(vec2(ang * 9. + T * .12, T * .22)), 2.5) + .6 * pow(n(vec2(ang * 23. - T * .09, T * .15 + 7.)), 3.);
   float fall = smoothstep(1.35, .1, dl) * smoothstep(.9, .0, abs(ang));
   vec3 light = gold * rays * fall * .75;
 
