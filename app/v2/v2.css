@@ -536,3 +536,10 @@ html:has(.fg2--app), html:has(.fg2--app) body { background: #000; }
 /* Con el cielo ya no hace falta el velo de arriba ni el halo; solo un poco de sombra detrás del texto */
 .fg2--app .fg2-hero::before { background: radial-gradient(70% 38% at 50% 34%, rgba(0, 0, 0, 0.35), transparent 75%); }
 .fg2--app .fg2-hero__glow { display: none; }
+
+/* ---------- Ajustes como Opal: título más arriba, contador más abajo, botón oscuro con la luz solo por abajo ---------- */
+@media (max-width: 899px) { .fg2--app .fg2-hero__content { padding-top: 128px; } }
+.fg2--app .fg2-hours { bottom: calc(10px + env(safe-area-inset-bottom, 0px)); }
+.fg2--dark .fg2-btn--lg i { top: 59px; }
+.fg2--dark .fg2-btn--lg i:first-of-type { background: #FFE3A3; }
+.fg2--dark .fg2-btn--lg i:last-of-type { background: #FFB870; }

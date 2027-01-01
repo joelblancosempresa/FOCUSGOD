@@ -110,7 +110,7 @@ export default function Home({ dark = false, app = false }: { dark?: boolean; ap
         <div className="fg2-hero__content">
           <h1 className="fg2-h1">Pon a Dios <b>primero.</b><br /><b>Cada día.</b></h1>
           <p className="fg2-hero__sub">FocusGod te ayuda a buscar a Dios cada día y a crecer en tu relación con Él. El móvil puede esperar.</p>
-          <a href={CTA_HREF} {...CTA_PROPS} className="fg2-btn fg2-btn--lg fg2-hero__cta">Descargar gratis<i aria-hidden="true" /><i aria-hidden="true" /></a>
+          <a href={CTA_HREF} {...CTA_PROPS} className="fg2-btn fg2-btn--lg fg2-hero__cta">Prueba FocusGod<i aria-hidden="true" /><i aria-hidden="true" /></a>
           <div className="fg2-platforms">
             <span><Apple /> iPhone</span>
             <span className="is-soon">Android, muy pronto</span>
@@ -233,7 +233,7 @@ export default function Home({ dark = false, app = false }: { dark?: boolean; ap
         <div style={{ paddingTop: 72 }}>
           <h2>Empieza con un bloqueo.</h2>
           <p>Gratis en el App Store para iPhone.</p>
-          <a href={CTA_HREF} {...CTA_PROPS} className="fg2-btn fg2-btn--lg">Descargar gratis<i aria-hidden="true" /><i aria-hidden="true" /></a>
+          <a href={CTA_HREF} {...CTA_PROPS} className="fg2-btn fg2-btn--lg">Prueba FocusGod<i aria-hidden="true" /><i aria-hidden="true" /></a>
         </div>
       </section>
 
