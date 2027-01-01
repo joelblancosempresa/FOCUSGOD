@@ -53,3 +53,6 @@ La home está copiada de la estructura y medidas de opalapp.com, con nuestro con
 - Nada de estadísticas, reseñas o premios inventados.
 - Revisar siempre en móvil (390 px de ancho): casi todo el tráfico viene del iPhone.
 - Commit + `git push origin main` publica. Comprobar después en https://www.focusgodapp.com.
+
+## Versiones de diseño guardadas
+Los cambios sin publicar van en la rama `pruebas-diseno`; `main` es lo publicado. Cada diseño se guarda con un tag para poder volver: `diseno-1-opal` (antes de las nubes nuevas), `diseno-2-nubes`.

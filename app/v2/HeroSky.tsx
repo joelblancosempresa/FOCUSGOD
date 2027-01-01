@@ -5,23 +5,34 @@ import { useEffect, useRef } from "react";
 // y un hueco arriba por el que entra luz y bajan rayos. Todo en un shader; sin WebGL
 // queda el degradado del CSS. La versión de noche con velas está en el tag portada-noche-velas.
 const FRAG = `
-precision mediump float;
+precision highp float;
 uniform vec2 R; uniform float T;
 
-float h(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
-float n(vec2 p){ vec2 i = floor(p), f = fract(p); f = f*f*(3.-2.*f);
+float h(vec2 p){ vec3 q = fract(vec3(p.xyx) * .1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }
+float n(vec2 p){ vec2 i = floor(p), f = fract(p); f = f*f*f*(f*(f*6.-15.)+10.);
   return mix(mix(h(i), h(i+vec2(1,0)), f.x), mix(h(i+vec2(0,1)), h(i+vec2(1,1)), f.x), f.y); }
-float fbm(vec2 p){ float v = 0., a = .5; for (int i = 0; i < 6; i++) { v += a*n(p); p = p*2.07 + vec2(1.7, 9.2); a *= .5; } return v; }
+const mat2 M = mat2(1.6, 1.2, -1.2, 1.6);   // gira en cada octava: sin rejilla a la vista
+float fbm(vec2 p){ float v = 0., a = .5; for (int i = 0; i < 4; i++) { v += a*n(p); p = M*p + 3.1; a *= .5; } return v; }
+// Bultos redondos: cada celda es una bola y se queda la más cercana. Sumando tamaños sale la coliflor de un cúmulo.
+float ball(vec2 p){ vec2 i = floor(p), f = fract(p); float m = 0.;
+  for (int y = -1; y <= 1; y++) for (int x = -1; x <= 1; x++) {
+    vec2 g = vec2(x, y), o = vec2(h(i + g), h(i + g + 41.3)); vec2 r = g + .15 + .7 * o - f; m += exp(-11. * dot(r, r)); }
+  return 1. + log(m) / 11.; }   // suma suave: sin grietas entre bolas
 
-// Densidad de las nubes: abiertas en el centro (como la boca de la cueva de Opal) y espesas a los lados y abajo.
+// Dónde hay nube: los lados, más anchos cuanto más abajo, y un banco que cierra la portada por debajo.
+float cover(vec2 p, float asp){
+  float x = abs(p.x) / asp;
+  float side = smoothstep(mix(.04, .2, smoothstep(.1, .6, p.y)), .68, x);
+  float bank = smoothstep(.34, .03, p.y - x * .2);
+  return 1. - (1. - side) * (1. - bank);
+}
+// Altura de la nube en cada punto: la forma grande, los bultos y una pelusa fina que deshace el borde.
 float cloud(vec2 p, float asp){
-  vec2 q = vec2(p.x * 1.1 + T * .008, p.y * 1.3 - T * .004);
-  float d = fbm(q * 2.4) * .72 + fbm(q * 7.5 + vec2(T * .01, 3.)) * .28;
-  float side = smoothstep(.16, .52, abs(p.x) / asp);         // lados
-  float low = smoothstep(.45, .05, p.y) * smoothstep(.05, .35, abs(p.x) / asp);   // abajo, por los lados
-  float hole = 1. - smoothstep(.1, .62, length(vec2(p.x * 1.6, (p.y - .62) * .75)));   // hueco alto en el centro
-  float m = clamp(side * 1.05 + low * .6, 0., 1.) * (1. - hole * .9);
-  return smoothstep(.4, .68, d * .7 + m * .55 - .1);
+  float z = mix(1.55, 1., smoothstep(.5, 1.4, asp));   // en el móvil, bultos más pequeños
+  vec2 q = vec2(p.x + T * .005, p.y * 1.2 - T * .002) * z;
+  q += (vec2(fbm(q * 3.), fbm(q * 3. + 5.2)) - .47) * .15;
+  float b = ball(q * 3.6) * .62 + ball(q * 8. + 3.7) * .27 + ball(q * 18. + 8.1) * .1;
+  return b + (fbm(q * 9.) - .47) * .3 + cover(p, asp) * 1.2 - 1.3;
 }
 
 void main(){
@@ -52,20 +63,26 @@ void main(){
   float fall = smoothstep(1.35, .1, dl) * smoothstep(.9, .0, abs(ang));
   vec3 light = gold * rays * fall * .75;
 
-  // Nubes con relieve: se iluminan por el lado que mira a la luz (arriba, al centro)
-  float d0 = cloud(p, asp);
-  vec2 toL = normalize(src - p) * .03;
-  float d1 = cloud(p + toL, asp);
-  float shade = clamp(.55 + (d0 - d1) * 6., 0., 1.4);
-  float lit = exp(-dl * 1.1);
-  vec3 body = mix(vec3(.05, .06, .07), vec3(.82, .78, .7), clamp(shade * (.25 + lit * 1.2), 0., 1.));
-  body += warm * pow(clamp(d0 - d1, 0., 1.) * 3., 2.) * lit * .8;           // bordes dorados
-  body *= .85 + .3 * fbm(p * 18.);                                          // textura, como la roca
-  col = mix(col, body, d0);
-  col += light * (1. - d0 * .8);
+  // Nubes con volumen: se compara la altura con la de un poco más cerca de la luz (cerca: los bultos; lejos: la masa)
+  float c = cloud(p, asp), d = smoothstep(-.06, .42, c);
+  if (d > .002) {
+    vec2 toL = normalize(src - p);
+    float relieve = (c - cloud(p + toL * .014, asp)) * 1.35 + (c - cloud(p + toL * .05, asp)) * .95;
+    float lit = exp(-dl * 1.05);
+    float k = (.48 + relieve) * (.42 + lit * 1.25) + (1. - d) * lit * .2;
+    k = clamp(k, 0., 1.); k = k * (1.12 - .22 * k);   // que lo más claro no se queme
+    // De la sombra a la luz en cuatro colores, sin saltos: azul noche, tierra, oro y crema
+    vec3 body = mix(vec3(.10, .135, .155), vec3(.36, .31, .25), smoothstep(0., .36, k));
+    body = mix(body, vec3(.76, .65, .47), smoothstep(.2, .68, k));
+    body = mix(body, vec3(1., .95, .85), smoothstep(.5, 1., k));
+    col = mix(col, body, d);
+  }
+  col += light * (1. - d * .75);
 
-  // Abajo se funde con el fondo de la web (#131F24)
-  col = mix(col, vec3(.075, .12, .14), smoothstep(.32, .0, uv.y));
+  // Abajo se funde muy despacio con el fondo de la web (#131F24). El grano evita que el degradado haga franjas.
+  float fin = 1. - smoothstep(0., .42, uv.y);
+  col = mix(col, vec3(.075, .12, .14), fin * fin);
+  col += (h(gl_FragCoord.xy) - .5) / 128.;
   gl_FragColor = vec4(col, 1.);
 }`;
 
@@ -92,12 +109,14 @@ export default function HeroSky() {
     size(); addEventListener("resize", size);
     const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
     let raf = 0, on = true; const t0 = performance.now();
+    let par = false;   // uno de cada dos fotogramas: las nubes van despacio y gasta la mitad
     const draw = () => {
+      if (on && !still) raf = requestAnimationFrame(draw);
+      if ((par = !par) === false && !still) return;
       gl.uniform2f(uR, cv.width, cv.height); gl.uniform1f(uT, still ? 20 : (performance.now() - t0) / 1000 + 20);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
-      if (on && !still) raf = requestAnimationFrame(draw);
     };
-    const io = new IntersectionObserver(([e]) => { on = e.isIntersecting; cancelAnimationFrame(raf); if (on) draw(); });
+    const io = new IntersectionObserver(([e]) => { on = e.isIntersecting; cancelAnimationFrame(raf); if (on) { par = false; draw(); } });
     io.observe(cv); draw();
     cv.classList.add("is-on");
     return () => { on = false; cancelAnimationFrame(raf); io.disconnect(); removeEventListener("resize", size); };

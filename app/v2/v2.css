@@ -734,3 +734,10 @@ html:has(.fg2--app), html:has(.fg2--app) body { background: #000; }
 
 @media (min-width: 900px) { .fg2 .fg2-scene--vela .sc-candle { bottom: 0; top: auto; margin-bottom: -70px; } }
 @media (max-width: 430px) { .fg2 .fg2-hours { font-size: 14px; } }
+/* La portada se funde con la página poco a poco, no en una franja */
+.fg2--app .fg2-hero::after { height: 200px; background: linear-gradient(180deg, rgba(19, 31, 36, 0), rgba(19, 31, 36, 0.16) 30%, rgba(19, 31, 36, 0.5) 60%, rgba(19, 31, 36, 0.84) 84%, #131F24); }
+/* Sombra suave detrás de la nota, para que se lea sobre las nubes */
+.fg2-proof { position: relative; }
+.fg2-proof::before { content: ""; position: absolute; z-index: -1; inset: -50px -46px -70px; background: radial-gradient(closest-side, rgba(16, 20, 20, 0.78), rgba(16, 20, 20, 0.5) 55%, rgba(16, 20, 20, 0)); }
+.fg2-proof__rate small { color: rgba(255, 255, 255, 0.8); }
+@media (min-width: 900px) { .fg2-proof::before { display: none; } }
