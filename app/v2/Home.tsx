@@ -5,7 +5,7 @@
 import "./v2.css";
 import { CTA_HREF, CTA_PROPS, WHATSAPP_URL } from "@/lib/cta";
 import { BLOG_IMAGES } from "@/lib/blog-images";
-import { Candle, HeroCandles, Nav, Reveal, Saved } from "./client";
+import { Candle, HeroCandles, HoursCounter, Nav, Reveal, Saved } from "./client";
 import { ChooseAppsPhone, BibleScanPhone } from "@/components/PhoneScreens";
 
 const Apple = () => (
@@ -132,7 +132,7 @@ export default function Home({ dark = false, app = false }: { dark?: boolean; ap
           <div className="fg2-rules">
             <p className="fg2-label">Bloqueos</p>
             <p className="fg2-rules__time"><span className="t1">6:59</span><span className="t2">7:00</span></p>
-            <p className="fg2-rules__msg"><b>Instagram</b> bloqueado hasta que ores.</p>
+            <p className="fg2-rules__msg"><b>Bloqueado</b> hasta que ores.</p>
             <div className="fg2-paso fg2-paso--rules"><ChooseAppsPhone /></div>
           </div>
           <div className="fg2-film__text">
@@ -252,7 +252,7 @@ export default function Home({ dark = false, app = false }: { dark?: boolean; ap
       </footer>
 
       {/* Píldora fija (en Opal, el contador de horas) */}
-      <div className="fg2-pill"><b>Mateo 6:33</b> Buscad primero el reino de Dios</div>
+      <HoursCounter />
     </div>
   );
 }

@@ -481,3 +481,34 @@
 .fg2--dark .fg2-btn--lg i:last-of-type { background: #FF5A2B; transform: translateX(-50px); animation-delay: -3.5s; }
 @keyframes fg2-glow { to { translate: 40px 0; } }
 @media (prefers-reduced-motion: reduce) { .fg2--dark .fg2-btn--lg i { animation: none; } }
+
+/* ---------- Contador de abajo, como el de Opal ---------- */
+.fg2-hours { gap: 6px; height: 46px; padding: 0 19px; border-radius: 26px; font-size: 15px; }
+.fg2-hours b { display: inline-flex; align-items: flex-start; line-height: 1em; font-weight: 500; font-variant-numeric: tabular-nums; }
+.fg2-hours b > span { display: inline-block; height: 1em; line-height: 1em; }
+.fg2-hours i { display: inline-block; height: 1em; line-height: 1em; overflow: hidden; font-style: normal; }
+.fg2-hours u { display: flex; flex-direction: column; text-decoration: none; transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.fg2-hours u span { height: 1em; }
+.fg2--dark .fg2-hours { background: rgba(26, 27, 28, 0.5); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px);
+  border: 0; box-shadow: none; color: rgba(255, 255, 255, 0.65); }
+.fg2--dark .fg2-hours b { color: rgba(255, 255, 255, 0.78); }
+
+/* ---------- Tarjetas con las medidas de Opal y el amarillo nuevo de la app (el del splash) ---------- */
+.fg2 { --grad-card: radial-gradient(70% 45% at 50% 32%, rgba(255, 214, 107, 0.55), transparent 70%), linear-gradient(120deg, #FBF6EE, #F6E7C4 55%, #F2D78F); }
+.fg2 .fg2-film__screen { background: var(--grad-card); box-shadow: none; }
+.fg2 .fg2-rules { height: 610px; border-radius: 32px; padding: 24px 26px 0; background: var(--grad-card); box-shadow: none; color: #050608; }
+.fg2 .fg2-rules .fg2-label { font-size: 14px; line-height: 18px; font-weight: 600; letter-spacing: -0.01em; color: rgba(5, 6, 8, 0.62); }
+.fg2 .fg2-rules__time { font-size: 64px; line-height: 66px; height: 66px; font-weight: 600; letter-spacing: -0.05em; margin-top: 0; }
+.fg2 .fg2-rules__msg { margin-top: 0; font-size: 20px; line-height: 25px; letter-spacing: -0.02em; }
+/* El móvil casi del ancho de la tarjeta y cortado por abajo, como el de Opal */
+.fg2 .fg2-paso--rules { top: 186px; }
+.fg2 .fg2-paso--rules::before { display: none; }
+.fg2 .fg2-paso--rules > div { width: 300px; --s: 1.1; border-width: 8px; border-radius: 50px;
+  box-shadow: 0 0 0 2px #c9ccd1, 0 24px 60px rgba(90, 60, 10, 0.25); -webkit-mask-image: none !important; mask-image: none !important; }
+@media (min-width: 900px) {
+  .fg2 .fg2-rules { height: 760px; border-radius: 36px; padding: 40px 48px 0; }
+  .fg2 .fg2-rules__time { font-size: 120px; line-height: 122px; height: 122px; }
+  .fg2 .fg2-rules__msg { font-size: 26px; line-height: 32px; }
+  .fg2 .fg2-paso--rules { top: 290px; }
+  .fg2 .fg2-paso--rules > div { width: 420px; --s: 1.566; border-radius: 64px; }
+}

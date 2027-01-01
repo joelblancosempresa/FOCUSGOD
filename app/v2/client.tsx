@@ -188,3 +188,25 @@ export function Reveal() {
   }, []);
   return null;
 }
+
+// Contador de abajo (en Opal, "hours saved with Opal"). Cada dígito rueda como en un marcador.
+// ponytail: la cifra es inventada para ver cómo queda; cambia BASE y POR_SEG cuando tengamos el dato real.
+const BASE = 1284000;            // horas el día T0
+const T0 = Date.UTC(2027, 0, 1);
+const POR_SEG = 0.8;             // horas que se suman cada segundo
+export function HoursCounter() {
+  const calc = () => Math.floor(BASE + Math.max(0, Date.now() - T0) / 1000 * POR_SEG);
+  const [n, setN] = useState<number | null>(null);
+  useEffect(() => { setN(calc()); const t = setInterval(() => setN(calc()), 1200); return () => clearInterval(t); }, []);
+  const txt = String(n ?? BASE).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+  return (
+    <div className="fg2-pill fg2-hours">
+      <b aria-label={txt}>
+        {txt.split("").map((c, i) => /\d/.test(c)
+          ? <i key={i} aria-hidden="true"><u style={{ transform: `translateY(-${+c}em)` }}>{"0123456789".split("").map((d) => <span key={d}>{d}</span>)}</u></i>
+          : <span key={i} aria-hidden="true">{c}</span>)}
+      </b>
+      horas con Dios
+    </div>
+  );
+}
