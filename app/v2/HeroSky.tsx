@@ -1,10 +1,9 @@
 "use client";
 import { useEffect, useRef } from "react";
 
-// Cielo de noche de la portada (en Opal, el vídeo de la cueva): nubes que pasan,
-// estrellas que brillan, alguna estrella fugaz y rayos de luz del color de la vela
-// saliendo desde abajo, donde están las velas. Todo en un shader; sin WebGL queda
-// el degradado del CSS.
+// Portada (en Opal, el vídeo de la cueva): nubes claras a los lados, como las rocas,
+// y un hueco arriba por el que entra luz y bajan rayos. Todo en un shader; sin WebGL
+// queda el degradado del CSS. La versión de noche con velas está en el tag portada-noche-velas.
 const FRAG = `
 precision mediump float;
 uniform vec2 R; uniform float T;
@@ -12,57 +11,56 @@ uniform vec2 R; uniform float T;
 float h(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
 float n(vec2 p){ vec2 i = floor(p), f = fract(p); f = f*f*(3.-2.*f);
   return mix(mix(h(i), h(i+vec2(1,0)), f.x), mix(h(i+vec2(0,1)), h(i+vec2(1,1)), f.x), f.y); }
-float fbm(vec2 p){ float v = 0., a = .5; for (int i = 0; i < 6; i++) { v += a*n(p); p = p*2.03 + vec2(1.7, 9.2); a *= .5; } return v; }
+float fbm(vec2 p){ float v = 0., a = .5; for (int i = 0; i < 6; i++) { v += a*n(p); p = p*2.07 + vec2(1.7, 9.2); a *= .5; } return v; }
+
+// Densidad de las nubes: abiertas en el centro (como la boca de la cueva de Opal) y espesas a los lados y abajo.
+float cloud(vec2 p, float asp){
+  vec2 q = vec2(p.x * 1.1 + T * .008, p.y * 1.3 - T * .004);
+  float d = fbm(q * 2.4) * .72 + fbm(q * 7.5 + vec2(T * .01, 3.)) * .28;
+  float side = smoothstep(.16, .52, abs(p.x) / asp);         // lados
+  float low = smoothstep(.45, .05, p.y) * smoothstep(.05, .35, abs(p.x) / asp);   // abajo, por los lados
+  float hole = 1. - smoothstep(.1, .62, length(vec2(p.x * 1.6, (p.y - .62) * .75)));   // hueco alto en el centro
+  float m = clamp(side * 1.05 + low * .6, 0., 1.) * (1. - hole * .9);
+  return smoothstep(.4, .68, d * .7 + m * .55 - .1);
+}
 
 void main(){
   vec2 uv = gl_FragCoord.xy / R;            // 0 abajo, 1 arriba
   float asp = R.x / R.y;
   vec2 p = vec2((uv.x - .5) * asp, uv.y);
-  vec3 gold = vec3(1., .75, .0), amber = vec3(1., .5, .0);
+  vec3 gold = vec3(1., .78, .35), warm = vec3(1., .88, .62);
 
-  // Cielo: casi negro arriba, el azul de la app en medio, cálido abajo (la luz de las velas)
-  vec3 col = mix(vec3(.075, .12, .14), vec3(.0, .0, .01), smoothstep(.15, 1., uv.y));
-  float glow = exp(-length(vec2(p.x * .8, uv.y + .05)) * 2.6);
-  col += amber * glow * .45;
+  // El cielo del hueco: luz cálida arriba que se apaga hacia abajo
+  vec2 src = vec2(0., 1.15);
+  float dl = length(p - src);
+  vec3 col = mix(vec3(.03, .05, .06), vec3(.36, .3, .2), exp(-dl * 1.6));
+  col += warm * exp(-dl * 3.2) * .55;
 
-  // Estrellas que titilan (solo arriba, donde el cielo está limpio)
-  vec2 g = gl_FragCoord.xy / 3.2; vec2 gi = floor(g);
-  float s = h(gi);
-  if (s > .985) { float tw = .55 + .45 * sin(T * (1.5 + s * 4.) + s * 60.);
-    float d = length(fract(g) - .5); col += vec3(.9, .95, 1.) * smoothstep(.5, .0, d) * tw * smoothstep(.35, .8, uv.y); }
+  // Estrellas muy finas en el hueco
+  vec2 g = gl_FragCoord.xy / 3.; float s = h(floor(g));
+  if (s > .988) col += vec3(1.) * smoothstep(.5, 0., length(fract(g) - .5)) * (.5 + .5 * sin(T * 2. + s * 50.)) * .5 * smoothstep(.3, .8, uv.y);
 
-  // Rayos de luz desde las velas, abriéndose hacia arriba
-  vec2 q = p - vec2(0., -.12);
-  float ang = atan(q.x, q.y);
-  float rays = pow(n(vec2(ang * 7. + T * .05, T * .08)), 3.) + .5 * pow(n(vec2(ang * 17. - T * .04, 3.)), 4.);
-  float fall = smoothstep(1.25, .0, length(q)) * smoothstep(1.3, .2, abs(ang));
-  vec3 light = gold * rays * fall * .45 * smoothstep(.95, .1, uv.y);
+  // Rayos de luz que bajan desde arriba
+  vec2 q = p - src;
+  float ang = atan(q.x, -q.y);
+  float rays = pow(n(vec2(ang * 9. + T * .04, T * .06)), 2.5) + .6 * pow(n(vec2(ang * 23. - T * .03, 7.)), 3.);
+  float fall = smoothstep(1.35, .1, dl) * smoothstep(.9, .0, abs(ang));
+  vec3 light = gold * rays * fall * .75;
 
-  // Nubes: bancos anchos que pasan despacio. La luz viene de abajo (las velas): se compara la densidad
-  // con la de un poco más abajo y lo que queda de cara a la luz se ilumina, como un borde dorado.
-  float band = smoothstep(.08, .4, uv.y) * smoothstep(1.02, .6, uv.y);
-  vec2 cp = vec2(p.x * .55 + T * .01, uv.y * 1.6);
-  float d0 = fbm(cp * 2.2) * .75 + fbm(cp * 5.3 + vec2(T * .015, 2.)) * .35;
-  float d1 = fbm((cp + vec2(0., -.035)) * 2.2) * .75 + fbm((cp + vec2(0., -.035)) * 5.3 + vec2(T * .015, 2.)) * .35;
-  float dens = smoothstep(.44, .6, d0) * band;
-  float rim = clamp((d0 - d1) * 9., 0., 1.);
-  float lit = exp(-length(vec2(p.x * 1.1, uv.y)) * 2.4);
-  vec3 cloud = mix(vec3(.07, .09, .11), vec3(.2, .23, .27), smoothstep(.45, .8, d0));   // cuerpo oscuro
-  cloud += mix(vec3(.35, .42, .5), vec3(1., .66, .25), smoothstep(.0, .6, lit)) * rim * (.6 + lit * 1.6);
-  col = mix(col, cloud, dens * .9);
-  col += light * (1. - dens * .55);                                    // los rayos pasan entre las nubes
+  // Nubes con relieve: se iluminan por el lado que mira a la luz (arriba, al centro)
+  float d0 = cloud(p, asp);
+  vec2 toL = normalize(src - p) * .03;
+  float d1 = cloud(p + toL, asp);
+  float shade = clamp(.55 + (d0 - d1) * 6., 0., 1.4);
+  float lit = exp(-dl * 1.1);
+  vec3 body = mix(vec3(.05, .06, .07), vec3(.82, .78, .7), clamp(shade * (.25 + lit * 1.2), 0., 1.));
+  body += warm * pow(clamp(d0 - d1, 0., 1.) * 3., 2.) * lit * .8;           // bordes dorados
+  body *= .85 + .3 * fbm(p * 18.);                                          // textura, como la roca
+  col = mix(col, body, d0);
+  col += light * (1. - d0 * .8);
 
-  // Estrellas fugaces: una cada pocos segundos, en la parte de arriba
-  for (int i = 0; i < 2; i++) {
-    float per = 5.5 + float(i) * 3.1, k = floor((T + float(i) * 2.3) / per), t = fract((T + float(i) * 2.3) / per);
-    vec2 a = vec2((h(vec2(k, float(i))) - .2) * asp, .65 + .3 * h(vec2(float(i), k)));
-    vec2 dir = normalize(vec2(-1., -.45));
-    vec2 head = a + dir * t * 1.6;
-    vec2 d = p - head; float along = dot(d, -dir); float across = abs(d.x * dir.y - d.y * dir.x);
-    float tail = smoothstep(.28, 0., along) * step(0., along) * smoothstep(.004, 0., across);
-    col += vec3(1., .95, .85) * tail * smoothstep(.0, .1, t) * smoothstep(.45, .25, t) * 1.4;
-  }
-
+  // Abajo se funde con el fondo de la web (#131F24)
+  col = mix(col, vec3(.075, .12, .14), smoothstep(.32, .0, uv.y));
   gl_FragColor = vec4(col, 1.);
 }`;
 

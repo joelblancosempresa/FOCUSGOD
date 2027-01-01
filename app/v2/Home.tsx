@@ -106,7 +106,7 @@ export default function Home({ dark = false, app = false }: { dark?: boolean; ap
       <section className="fg2-hero">
         {app && <HeroSky />}
         <div className="fg2-hero__glow" />
-        <HeroCandles />
+        {!app && <HeroCandles />}
         <div className="fg2-hero__content">
           <h1 className="fg2-h1">Pon a Dios <b>primero.</b><br /><b>Cada día.</b></h1>
           <p className="fg2-hero__sub">FocusGod te ayuda a buscar a Dios cada día y a crecer en tu relación con Él. El móvil puede esperar.</p>

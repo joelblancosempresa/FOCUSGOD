@@ -522,7 +522,7 @@ html:has(.fg2--app), html:has(.fg2--app) body { background: #000; }
 .fg2--app .fg2-hero::before { background: linear-gradient(180deg, #131F24 0%, #131F24 22%, rgba(19, 31, 36, 0) 62%); }
 /* Todo un poco más abajo, y la portada más alta para que las velas no pisen el botón */
 @media (max-width: 899px) {
-  .fg2--app .fg2-hero { height: auto; min-height: max(100svh, 900px); }
+  .fg2--app .fg2-hero { height: auto; min-height: max(100svh, 760px); }
   .fg2--app .fg2-hero__content { padding-top: 168px; }
   .fg2--app .fg2-candles { height: 330px; }
   .fg2--app .fg2-candles .c-main { width: 460px; left: 50%; bottom: -120px; }
@@ -535,4 +535,4 @@ html:has(.fg2--app), html:has(.fg2--app) body { background: #000; }
 .fg2-sky.is-on { opacity: 1; }
 /* Con el cielo ya no hace falta el velo de arriba ni el halo; solo un poco de sombra detrás del texto */
 .fg2--app .fg2-hero::before { background: radial-gradient(70% 38% at 50% 34%, rgba(0, 0, 0, 0.35), transparent 75%); }
-.fg2--app .fg2-hero__glow { opacity: 0.35; }
+.fg2--app .fg2-hero__glow { display: none; }
