@@ -55,4 +55,4 @@ La home está copiada de la estructura y medidas de opalapp.com, con nuestro con
 - Commit + `git push origin main` publica. Comprobar después en https://www.focusgodapp.com.
 
 ## Versiones de diseño guardadas
-Los cambios sin publicar van en la rama `pruebas-diseno`; `main` es lo publicado. Cada diseño se guarda con un tag para poder volver: `diseno-1-opal` (antes de las nubes nuevas), `diseno-2-nubes`.
+Los cambios sin publicar van en la rama `pruebas-diseno`; `main` es lo publicado. Cada diseño se guarda con un tag para poder volver: `diseno-1-opal` (antes de las nubes nuevas), `diseno-2-nubes`, `diseno-3-nubes-vivas`.
