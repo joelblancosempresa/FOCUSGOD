@@ -168,6 +168,11 @@
 
 /* ---------- Escenas animadas (en Opal, vídeos) ---------- */
 .fg2-scene { position: absolute; inset: 0; overflow: hidden; }
+/* Pasos: el móvil animado sale por abajo de la tarjeta, como en los vídeos de Opal */
+.fg2-paso { position: absolute; inset: 0; display: flex; justify-content: center; padding-top: 28px; }
+.fg2-paso::before { content: ""; position: absolute; left: 50%; top: 10%; width: 80%; aspect-ratio: 1; transform: translateX(-50%); background: radial-gradient(closest-side, rgba(247,165,49,.35), transparent); }
+.fg2-paso > div { width: 230px; --s: .853; } /* (ancho − 2 × borde) / 258 */
+@media (min-width: 900px) { .fg2-paso { padding-top: 56px; } .fg2-paso > div { width: 300px; --s: 1.109; } }
 .fg2-scene img { position: absolute; max-width: none; }
 @keyframes fg2-float { 0%, 100% { transform: translate(var(--x, 0), 0) rotate(var(--r, 0deg)); } 50% { transform: translate(var(--x, 0), -12px) rotate(calc(var(--r, 0deg) + 1.5deg)); } }
 @keyframes fg2-pop { from { opacity: 0; transform: translate(var(--x, 0), 24px) scale(0.8) rotate(var(--r, 0deg)); } }

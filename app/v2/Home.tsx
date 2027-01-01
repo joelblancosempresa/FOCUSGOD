@@ -6,6 +6,7 @@ import "./v2.css";
 import { CTA_HREF, CTA_PROPS, WHATSAPP_URL } from "@/lib/cta";
 import { BLOG_IMAGES } from "@/lib/blog-images";
 import { Candle, HeroCandles, Nav, Reveal, Saved } from "./client";
+import { ChooseAppsPhone, BibleScanPhone, UnlockAppsPhone } from "@/components/PhoneScreens";
 
 const Apple = () => (
   <svg width="13" height="15" viewBox="0 0 17 20" fill="currentColor" aria-hidden="true"><path d="M14.1 10.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.7-1-2.7-4.1zM11.6 3c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.2.1 2.3-.6 3.1-1.5z" /></svg>
@@ -159,6 +160,15 @@ export default function Home({ dark = false }: { dark?: boolean }) {
           </div>
         </div>
       </section>
+
+      {/* 4b · Así funciona: los móviles animados de la web actual, en las tarjetas */}
+      {[
+        { l: "Paso 1", t: <>Elige las apps<br /><b>que te distraen.</b></>, x: "Las eliges con el selector de Apple. FocusGod nunca ve cuáles son.", P: ChooseAppsPhone },
+        { l: "Paso 2", t: <>Pasa tiempo<br /><b>con Dios.</b></>, x: "Cuando quieras abrirlas, primero ora o lee su Palabra. Tú eliges cómo.", P: BibleScanPhone },
+        { l: "Paso 3", t: <>Y después,<br /><b>el móvil.</b></>, x: "Al terminar, tus apps se abren solas. Y tu vela crece cada día que lo cumples.", P: UnlockAppsPhone },
+      ].map(({ l, t, x, P }) => (
+        <Film key={l} label={l} title={t} text={x}><div className="fg2-paso"><P /></div></Film>
+      ))}
 
       {/* 5 · Oración */}
       <Film
