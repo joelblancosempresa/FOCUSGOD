@@ -1,0 +1,52 @@
+# FocusGod — web (focusgodapp.com)
+
+Web de marketing de la app FocusGod (iOS). Todo en español, textos cortos y humanos.
+
+## Dónde está todo
+
+| Qué | Dónde |
+|---|---|
+| Código | GitHub `joelblancosempresa/FOCUSGOD`, rama `main` (esta carpeta es la raíz del repo) |
+| En el Mac de Joel | `~/Desktop/Focusgod claude/focusgod-web` |
+| Hosting | Render → servicio **Static Site** `focusgod-web` (id `srv-dcrefeuc6qcc739ubvu0`), workspace "My Workspace" |
+| Se publica | **Solo con hacer `git push` a `main`**: Render construye y publica en 2–4 min |
+| URL | https://www.focusgodapp.com (focusgodapp.com redirige a www) · también https://focusgod-web.onrender.com |
+| Dominio / DNS | Namecheap. `@` A → `216.24.57.1` (Render) · `www` CNAME → `focusgod-web.onrender.com` |
+| App Store | id `6796825429` |
+
+**No tocar en Namecheap** (son de otras cosas): MX/TXT de reenvío de correo, `asistente` (asistente de Instagram en Render), `libro` (web del devocional en Render), `guias` (GitHub Pages), los `cka*`/`ckespa` de ConvertKit, `_dmarc`, y el redirect `app`.
+
+## Cómo está hecha
+
+- Next.js 14 (App Router) + Tailwind, **exportación estática**: `next.config.mjs` tiene `output: "export"`, `trailingSlash: true`, `images.unoptimized`. Sale a `out/`. No hay servidor ni API routes (no se pueden usar).
+- Render: build `npm ci && npm run build`, publish dir `out`. Regla de redirección en el panel de Render: `/app` → App Store (301). `render.yaml` es solo de referencia.
+- Probar en local: `npm run build` y servir `out/` (p. ej. `cd out && python3 -m http.server 3018`).
+- Banner de descarga de Safari (Smart App Banner): `itunes.appId` en `app/layout.tsx`. Solo sale en Safari de iPhone. Su texto viene de la ficha del App Store, no de la web.
+- Enlaces de descarga: `lib/cta.ts` (`CTA_HREF`, `CTA_PROPS`).
+
+## La home (estilo Opal)
+
+La home está copiada de la estructura y medidas de opalapp.com, con nuestro contenido.
+
+- `app/page.tsx` → pinta `<Home dark app />` (versión oscura con el fondo de la app `#131F24`).
+- `app/v2/Home.tsx` — todas las secciones en orden: portada, cifra que cambia al bajar, cubo «Tu vela», tarjeta «Bloqueos», cubo «Primero, Dios», gente/reseñas (huecos por rellenar), velas de colores, momentos, prensa, blog, final, pie.
+- `app/v2/client.tsx` — piezas con JS: `Nav`, velas Lottie (`Candle`, `HeroCandles`, colores de llama `LLAMAS` iguales que la app), `Saved`, `Reveal`, `HoursCounter` (contador de abajo).
+- `app/v2/HeroSky.tsx` — fondo animado de la portada (shader WebGL): nubes claras a los lados como la cueva de Opal, rayos que bajan desde arriba, estrellas.
+- `app/v2/v2.css` — todo el estilo. Los bloques `.fg2--dark` / `.fg2--app` son la versión oscura que se usa; al final del archivo están los ajustes más recientes.
+- `components/PhoneScreens.tsx` — móviles animados (`ChooseAppsPhone`, `BibleScanPhone`).
+- Animación de la vela: `public/v2/vela.js` (Lottie). Logo sin fondo: `public/logo-vela.png`.
+- Otras versiones para comparar (noindex): `/v1` (la home antigua), `/v2` (clara), `/v3` (negro puro), `/v4` (= la actual).
+- Versión anterior de la portada (cielo de noche con velas) guardada en el tag git `portada-noche-velas`.
+
+## Pendiente / datos inventados
+
+- Contador «horas para Dios con FocusGod»: la cifra es inventada (`BASE`, `POR_SEG` en `client.tsx`). Cambiar cuando haya dato real.
+- Testimonios, reseñas y cifras de usuarios: huecos negros (`fg2-tbd`). **No inventar reseñas ni cifras.**
+- Pasar la web al inglés cuando esté acabada (idea: `/en` y redirigir según idioma).
+
+## Reglas
+
+- Textos en español, cortos y humanos.
+- Nada de estadísticas, reseñas o premios inventados.
+- Revisar siempre en móvil (390 px de ancho): casi todo el tráfico viene del iPhone.
+- Commit + `git push origin main` publica. Comprobar después en https://www.focusgodapp.com.
