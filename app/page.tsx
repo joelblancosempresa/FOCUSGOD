@@ -6,7 +6,7 @@ const title = "FocusGod — Pon a Dios primero. Cada día.";
 const description =
   "FocusGod te ayuda a orar y leer la Biblia cada día. Bloquea Instagram, TikTok y YouTube hasta que pasas tiempo con Dios, para que tu relación con Él crezca de verdad.";
 
-export const viewport: Viewport = { themeColor: "#131F24" };
+export const viewport: Viewport = { themeColor: "#000000" };
 
 export const metadata: Metadata = {
   title,

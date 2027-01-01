@@ -515,7 +515,9 @@
 
 /* ---------- Arriba oscuro como Opal (barra de Safari y banner del App Store) ---------- */
 html:has(.fg2--dark), html:has(.fg2--dark) body { background: #040404; color-scheme: dark; }
-html:has(.fg2--app), html:has(.fg2--app) body { background: #131F24; }
+/* Arriba (barra de Safari y banner de la app) negro como la isla del iPhone, con una línea que lo separa de la web */
+html:has(.fg2--app), html:has(.fg2--app) body { background: #000; }
+.fg2--app { border-top: 1px solid rgba(255, 255, 255, 0.14); }
 /* La parte de arriba de la portada, del color de fondo; la luz queda abajo, en las velas */
 .fg2--app .fg2-hero::before { background: linear-gradient(180deg, #131F24 0%, #131F24 22%, rgba(19, 31, 36, 0) 62%); }
 /* Todo un poco más abajo, y la portada más alta para que las velas no pisen el botón */
