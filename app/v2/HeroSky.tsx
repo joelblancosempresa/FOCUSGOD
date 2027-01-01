@@ -16,23 +16,24 @@ float fbm(vec2 p){ float v = 0., a = .5; for (int i = 0; i < 4; i++) { v += a*n(
 // Bultos redondos: cada celda es una bola y se queda la más cercana. Sumando tamaños sale la coliflor de un cúmulo.
 float ball(vec2 p){ vec2 i = floor(p), f = fract(p); float m = 0.;
   for (int y = -1; y <= 1; y++) for (int x = -1; x <= 1; x++) {
-    vec2 g = vec2(x, y), o = vec2(h(i + g), h(i + g + 41.3)); vec2 r = g + .15 + .7 * o - f; m += exp(-11. * dot(r, r)); }
+    vec2 g = vec2(x, y), o = vec2(h(i + g), h(i + g + 41.3)); o = .5 + .28 * sin(T * .2 + 6.283 * o);   // cada bola se mece a su ritmo: la nube cambia de forma
+    vec2 r = g + o - f; m += exp(-11. * dot(r, r)); }
   return 1. + log(m) / 11.; }   // suma suave: sin grietas entre bolas
 
 // Dónde hay nube: los lados, más anchos cuanto más abajo, y un banco que cierra la portada por debajo.
 float cover(vec2 p, float asp){
   float x = abs(p.x) / asp;
-  float side = smoothstep(mix(.04, .2, smoothstep(.1, .6, p.y)), .68, x);
+  float side = smoothstep(mix(.03, .165, smoothstep(.1, .6, p.y)), .64, x - .02 * smoothstep(1., .5, asp));   // en el móvil, algo menos: que no pisen el texto
   float bank = smoothstep(.34, .03, p.y - x * .2);
   return 1. - (1. - side) * (1. - bank);
 }
 // Altura de la nube en cada punto: la forma grande, los bultos y una pelusa fina que deshace el borde.
 float cloud(vec2 p, float asp){
   float z = mix(1.55, 1., smoothstep(.5, 1.4, asp));   // en el móvil, bultos más pequeños
-  vec2 q = vec2(p.x + T * .005, p.y * 1.2 - T * .002) * z;
-  q += (vec2(fbm(q * 3.), fbm(q * 3. + 5.2)) - .47) * .15;
-  float b = ball(q * 3.6) * .62 + ball(q * 8. + 3.7) * .27 + ball(q * 18. + 8.1) * .1;
-  return b + (fbm(q * 9.) - .47) * .3 + cover(p, asp) * 1.2 - 1.3;
+  vec2 q = vec2(p.x + T * .006, p.y * 1.2 - T * .003) * z;
+  q += (vec2(fbm(q * 3. + T * .02), fbm(q * 3. + 5.2 - T * .016)) - .47) * .15;
+  float b = ball(q * 3.6) * .62 + ball(q * 8. + 3.7 + vec2(T * .016, -T * .018)) * .27 + ball(q * 18. + 8.1 + vec2(T * .035, -T * .04)) * .1;
+  return b + (fbm(q * 9. + vec2(T * .025, -T * .035)) - .47) * .3 + cover(p, asp) * 1.2 - 1.3;
 }
 
 void main(){
