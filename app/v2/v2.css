@@ -512,3 +512,18 @@
   .fg2 .fg2-paso--rules { top: 290px; }
   .fg2 .fg2-paso--rules > div { width: 420px; --s: 1.566; border-radius: 64px; }
 }
+
+/* ---------- Arriba oscuro como Opal (barra de Safari y banner del App Store) ---------- */
+html:has(.fg2--dark), html:has(.fg2--dark) body { background: #040404; color-scheme: dark; }
+html:has(.fg2--app), html:has(.fg2--app) body { background: #131F24; }
+/* La parte de arriba de la portada, del color de fondo; la luz queda abajo, en las velas */
+.fg2--app .fg2-hero::before { background: linear-gradient(180deg, #131F24 0%, #131F24 22%, rgba(19, 31, 36, 0) 62%); }
+/* Todo un poco más abajo, y la portada más alta para que las velas no pisen el botón */
+@media (max-width: 899px) {
+  .fg2--app .fg2-hero { height: auto; min-height: max(100svh, 900px); }
+  .fg2--app .fg2-hero__content { padding-top: 168px; }
+  .fg2--app .fg2-candles { height: 330px; }
+  .fg2--app .fg2-candles .c-main { width: 460px; left: 50%; bottom: -120px; }
+}
+/* Safari no recorta bien los hijos con blur dentro de un botón redondo: se recorta con clip-path */
+.fg2--dark .fg2-btn--lg { clip-path: inset(0 round 999px); }

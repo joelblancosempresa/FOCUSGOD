@@ -206,7 +206,7 @@ export function HoursCounter() {
           ? <i key={i} aria-hidden="true"><u style={{ transform: `translateY(-${+c}em)` }}>{"0123456789".split("").map((d) => <span key={d}>{d}</span>)}</u></i>
           : <span key={i} aria-hidden="true">{c}</span>)}
       </b>
-      horas con Dios
+      horas con Dios con FocusGod
     </div>
   );
 }
