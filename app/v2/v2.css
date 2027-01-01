@@ -529,3 +529,10 @@ html:has(.fg2--app), html:has(.fg2--app) body { background: #000; }
 }
 /* Safari no recorta bien los hijos con blur dentro de un botón redondo: se recorta con clip-path */
 .fg2--dark .fg2-btn--lg { clip-path: inset(0 round 999px); }
+
+/* ---------- Portada: cielo de noche con nubes, estrellas y rayos (HeroSky) ---------- */
+.fg2-sky { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; opacity: 0; transition: opacity 1.2s ease; }
+.fg2-sky.is-on { opacity: 1; }
+/* Con el cielo ya no hace falta el velo de arriba ni el halo; solo un poco de sombra detrás del texto */
+.fg2--app .fg2-hero::before { background: radial-gradient(70% 38% at 50% 34%, rgba(0, 0, 0, 0.35), transparent 75%); }
+.fg2--app .fg2-hero__glow { opacity: 0.35; }
