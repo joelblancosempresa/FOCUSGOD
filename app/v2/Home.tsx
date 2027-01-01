@@ -6,7 +6,7 @@ import "./v2.css";
 import { CTA_HREF, CTA_PROPS, WHATSAPP_URL } from "@/lib/cta";
 import { BLOG_IMAGES } from "@/lib/blog-images";
 import { Candle, HeroCandles, Nav, Reveal, Saved } from "./client";
-import { ChooseAppsPhone, BibleScanPhone, UnlockAppsPhone } from "@/components/PhoneScreens";
+import { ChooseAppsPhone, BibleScanPhone } from "@/components/PhoneScreens";
 
 const Apple = () => (
   <svg width="13" height="15" viewBox="0 0 17 20" fill="currentColor" aria-hidden="true"><path d="M14.1 10.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.7-1-2.7-4.1zM11.6 3c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.2.1 2.3-.6 3.1-1.5z" /></svg>
@@ -86,17 +86,6 @@ function SceneVela() {
   );
 }
 
-function SceneOjos() {
-  return (
-    <div className="fg2-scene fg2-scene--ojos" aria-hidden="true">
-      <div className="sc-ring" /><div className="sc-ring sc-ring--2" />
-      <img className="sc-phone" src="/v2/p/movil_ojos.webp" alt="" />
-      <img className="sc-pill sc-pill--1" src="/v2/p/pild_ojos.webp" alt="" />
-      <img className="sc-pill sc-pill--2" src="/v2/p/pild_nograba.webp" alt="" />
-    </div>
-  );
-}
-
 export default function Home({ dark = false, app = false }: { dark?: boolean; app?: boolean }) {
   const people = [
     <div key="joel" className="fg2-person">
@@ -109,7 +98,7 @@ export default function Home({ dark = false, app = false }: { dark?: boolean; ap
 
   return (
     <div className={`fg2${dark ? " fg2--dark" : ""}${app ? " fg2--app" : ""}`}>
-      <Nav home={dark ? "/v3" : "/v2"} />
+      <Nav home={app ? "/v4" : dark ? "/v3" : "/v2"} />
       <Reveal />
 
       {/* 1 · Hero */}
@@ -144,14 +133,7 @@ export default function Home({ dark = false, app = false }: { dark?: boolean; ap
             <p className="fg2-label">Bloqueos</p>
             <p className="fg2-rules__time"><span className="t1">6:59</span><span className="t2">7:00</span></p>
             <p className="fg2-rules__msg"><b>Instagram</b> bloqueado hasta que ores.</p>
-            <div className="fg2-scene fg2-scene--bloqueo" aria-hidden="true">
-              <img className="sc-phone" src="/v2/p/movil_bloqueo.webp" alt="" />
-              <img className="sc-ico i1" src="/v2/p/ico_cr.webp" alt="" />
-              <img className="sc-ico i2" src="/v2/p/ico_tt.webp" alt="" />
-              <img className="sc-ico i3" src="/v2/p/ico_rd.webp" alt="" />
-              <img className="sc-ico i4" src="/v2/p/ico_xx.webp" alt="" />
-              <img className="sc-ico i5" src="/v2/p/ico_yt.webp" alt="" />
-            </div>
+            <div className="fg2-paso fg2-paso--rules"><ChooseAppsPhone /></div>
           </div>
           <div className="fg2-film__text">
             <p className="fg2-label">Bloqueos</p>
@@ -161,21 +143,12 @@ export default function Home({ dark = false, app = false }: { dark?: boolean; ap
         </div>
       </section>
 
-      {/* 4b · Así funciona: los móviles animados de la web actual, en las tarjetas */}
-      {[
-        { l: "Paso 1", t: <>Elige las apps<br /><b>que te distraen.</b></>, x: "Las eliges con el selector de Apple. FocusGod nunca ve cuáles son.", P: ChooseAppsPhone },
-        { l: "Paso 2", t: <>Pasa tiempo<br /><b>con Dios.</b></>, x: "Cuando quieras abrirlas, primero ora o lee su Palabra. Tú eliges cómo.", P: BibleScanPhone },
-        { l: "Paso 3", t: <>Y después,<br /><b>el móvil.</b></>, x: "Al terminar, tus apps se abren solas. Y tu vela crece cada día que lo cumples.", P: UnlockAppsPhone },
-      ].map(({ l, t, x, P }) => (
-        <Film key={l} label={l} title={t} text={x}><div className="fg2-paso"><P /></div></Film>
-      ))}
-
-      {/* 5 · Oración */}
+      {/* 5 · Antes de abrir una app (Autofocus en Opal) */}
       <Film
-        label="Oración"
-        title={<>Cierra los ojos.<br /><b>Habla con Él.</b></>}
-        text="Pon el móvil delante y ora. FocusGod detecta que tienes los ojos cerrados y no graba nada."
-      ><SceneOjos /></Film>
+        label="Primero, Dios"
+        title={<>¿Abrir Instagram?<br />Antes, habla con Él.</>}
+        text="Cuando quieras abrir una app bloqueada, ora con los ojos cerrados o haz una foto a tu Biblia. La cámara no graba nada."
+      ><div className="fg2-paso"><BibleScanPhone /></div></Film>
       <div className="fg2-more"><a href="/download">Ver cómo funciona <Chev /></a></div>
 
       {/* 6 · Gente + cifras + reseñas (por rellenar) */}

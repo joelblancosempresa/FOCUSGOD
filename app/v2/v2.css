@@ -100,7 +100,7 @@
   padding: 128px 20px 0;
 }
 .fg2-h1 {
-  font-size: 57.5px; line-height: 1.08; font-weight: 500; letter-spacing: -0.035em;
+  font-size: 57.5px; line-height: 1.08; font-weight: 700; letter-spacing: -0.03em;
   padding-bottom: 8px; text-wrap: balance;
 }
 .fg2-hero__sub { margin-top: 16px; max-width: 335px; font-size: 18px; line-height: 28px; color: var(--ink2); text-wrap: balance; }
@@ -138,7 +138,7 @@
 .fg2-saved__num { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; transition: opacity 0.5s ease, transform 0.5s ease, filter 0.5s ease; }
 .fg2-saved__num:not(.is-on) { opacity: 0; transform: translateY(24px); filter: blur(8px); }
 .fg2-saved__big {
-  font-size: 96px; line-height: 1; font-weight: 700; letter-spacing: -0.05em;
+  white-space: nowrap; font-size: min(96px, 20vw); line-height: 1; font-weight: 700; letter-spacing: -0.05em;
   background: linear-gradient(180deg, var(--ink) 20%, rgba(16, 20, 26, 0.45));
   -webkit-background-clip: text; background-clip: text; color: transparent; padding-bottom: 8px;
 }
@@ -153,12 +153,13 @@
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.6), 0 20px 50px rgba(120, 80, 20, 0.12);
 }
 .fg2-film__text { margin-top: 28px; display: flex; flex-direction: column; gap: 10px; }
-.fg2-film__text .fg2-h2 { font-size: 30px; line-height: 35px; }
-.fg2-film__text p:last-child { font-size: 18px; line-height: 28px; color: var(--ink2); max-width: 460px; }
+.fg2-film__text .fg2-h2 { font-size: 30px; line-height: 35px; font-weight: 600; letter-spacing: -0.02em; }
+.fg2-film__text .fg2-h2 b, .fg2-h1 b { font-weight: inherit; }
+.fg2-film__text p:last-child { font-size: 16px; line-height: 24px; color: var(--ink2); max-width: 460px; }
 
 /* Tarjeta "Bloqueos": reloj arriba, móvil saliendo por abajo */
 .fg2-rules {
-  position: relative; overflow: hidden; border-radius: 28px; height: 560px;
+  position: relative; overflow: hidden; border-radius: 28px; height: 650px;
   background: linear-gradient(180deg, #fbf5ea 0%, #f2ddb9 55%, #e9c88f 100%);
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.6), 0 20px 50px rgba(120, 80, 20, 0.12);
   padding: 26px 24px 0;
@@ -171,8 +172,18 @@
 /* Pasos: el móvil animado sale por abajo de la tarjeta, como en los vídeos de Opal */
 .fg2-paso { position: absolute; inset: 0; display: flex; justify-content: center; padding-top: 28px; }
 .fg2-paso::before { content: ""; position: absolute; left: 50%; top: 10%; width: 80%; aspect-ratio: 1; transform: translateX(-50%); background: radial-gradient(closest-side, rgba(247,165,49,.35), transparent); }
-.fg2-paso > div { width: 230px; --s: .853; } /* (ancho − 2 × borde) / 258 */
-@media (min-width: 900px) { .fg2-paso { padding-top: 56px; } .fg2-paso > div { width: 300px; --s: 1.109; } }
+/* Tamaño del móvil: --s = (ancho − 2 × borde) / 258. En los cubos se ve la pantalla entera hasta donde se difumina. */
+.fg2-paso { padding-top: 16px; }
+.fg2-paso > div { width: 170px; --s: .62; }
+.fg2-paso--rules { top: 178px; padding-top: 0; }
+.fg2-paso--rules::before { top: 0; }
+.fg2-paso--rules > div { width: 250px; --s: .93; }
+@media (min-width: 900px) {
+  .fg2-paso { padding-top: 40px; }
+  .fg2-paso > div { width: 300px; --s: 1.109; }
+  .fg2-paso--rules { top: 250px; padding-top: 0; }
+  .fg2-paso--rules > div { width: 320px; --s: 1.186; }
+}
 .fg2-scene img { position: absolute; max-width: none; }
 @keyframes fg2-float { 0%, 100% { transform: translate(var(--x, 0), 0) rotate(var(--r, 0deg)); } 50% { transform: translate(var(--x, 0), -12px) rotate(calc(var(--r, 0deg) + 1.5deg)); } }
 @keyframes fg2-pop { from { opacity: 0; transform: translate(var(--x, 0), 24px) scale(0.8) rotate(var(--r, 0deg)); } }
@@ -428,3 +439,15 @@
 .fg2--app .fg2-hero { background: radial-gradient(120% 60% at 50% 100%, #4a3418 0%, #22261f 45%, #131F24 80%); }
 .fg2--app .fg2-gems { background: radial-gradient(120% 70% at 50% 30%, #3a2c16 0%, #1c2420 45%, #131F24 100%); }
 .fg2--app .fg2-end::before { background: linear-gradient(180deg, #131F24 0%, rgba(19, 31, 36, 0.55) 30%, rgba(19, 31, 36, 0.1) 60%, #131F24 100%); }
+
+/* Portada de /v4: el fondo de noche de la app a pantalla completa (como la cueva de Opal) y la vela en el camino */
+.fg2--app .fg2-hero { background: #131F24 url(/v2/noche.webp) center 70% / cover no-repeat; }
+.fg2--app .fg2-hero::before { background: linear-gradient(180deg, rgba(19, 31, 36, 0.92) 0%, rgba(19, 31, 36, 0.55) 40%, rgba(19, 31, 36, 0.05) 70%); }
+.fg2--app .fg2-hero__glow { width: 520px; height: 520px; bottom: -14%; opacity: 0.55; mix-blend-mode: screen; }
+.fg2--app .fg2-candles .c-side { display: none; }
+.fg2--app .fg2-candles .c-main { width: 100vw; max-width: 460px; bottom: 0; }
+@media (min-width: 900px) {
+  .fg2--app .fg2-hero { background-position: center 62%; }
+  .fg2--app .fg2-candles .c-main { width: 440px; bottom: -14%; }
+}
+.fg2--app .fg2-platforms, .fg2--app .fg2-platforms .is-soon { color: rgba(255, 255, 255, 0.78); }
