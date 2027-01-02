@@ -37,8 +37,8 @@ const Proof = () => (
   </>
 );
 
-// El contador de horas y STATS son inventados: ocultos en la web publicada hasta tener datos reales.
-const CIFRAS_DE_EJEMPLO = false;
+// El contador de horas y STATS son inventados. Joel los quiere a la vista para probar el diseño; con false se ocultan.
+const CIFRAS_DE_EJEMPLO = true;
 
 // ponytail: cifras de ejemplo para ver el diseño. Cambiarlas por una encuesta real y quitar entonces la nota de debajo.
 const STATS = [["94%", "Ora más a menudo"], ["91%", "Se distrae menos"], ["89%", "Se siente más cerca de Dios"]];

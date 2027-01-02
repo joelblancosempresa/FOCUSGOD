@@ -55,4 +55,4 @@ La home está copiada de la estructura y medidas de opalapp.com, con nuestro con
 - Commit + `git push origin main` publica. Comprobar después en https://www.focusgodapp.com.
 
 ## Versiones de diseño guardadas
-`CIFRAS_DE_EJEMPLO` en `app/v2/Home.tsx` enseña u oculta el contador y las cifras inventadas (oculto en lo publicado). Los cambios sin publicar van en la rama `pruebas-diseno`; `main` es lo publicado. Cada diseño se guarda con un tag para poder volver: `diseno-1-opal` (antes de las nubes nuevas), `diseno-2-nubes`, `diseno-3-nubes-vivas`, `diseno-4-intermedio`.
+`CIFRAS_DE_EJEMPLO` en `app/v2/Home.tsx` enseña u oculta el contador y las cifras inventadas (a la vista para probar; ponerlo en `false` o meter datos reales antes de promocionar la web). Los cambios sin publicar van en la rama `pruebas-diseno`; `main` es lo publicado. Cada diseño se guarda con un tag para poder volver: `diseno-1-opal` (antes de las nubes nuevas), `diseno-2-nubes`, `diseno-3-nubes-vivas`, `diseno-4-intermedio`.
