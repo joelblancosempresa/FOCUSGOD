@@ -64,4 +64,4 @@ El número sube una sola vez en todo el vídeo y acaba en 100. El vídeo de X bl
 
 ## Reseñas
 `RESENAS` en `app/v2/Home.tsx`: las diez reales de la app (`Phase5_Commitment.swift`). No añadir inventadas.
-Etiquetas: `diseno-8-fotos` (fotos en momentos del día), `diseno-9-x-resenas` (vídeo de X, reseñas y marcador a 100). `diseno-10`: reseñas en una fila como Opal y móvil animado de vuelta.
+Etiquetas: `diseno-8-fotos` (fotos en momentos del día), `diseno-9-x-resenas` (vídeo de X, reseñas y marcador a 100). `diseno-10`: reseñas en una fila como Opal y móvil animado de vuelta. `diseno-11`: caja final animada. `diseno-12-opal-movil`: medidas de Opal a 390 px (bloque al final de `v2.css`: vídeo 334×286, márgenes 28, secciones a 80).

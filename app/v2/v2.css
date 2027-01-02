@@ -796,3 +796,27 @@ html:has(.fg2--app), html:has(.fg2--app) body { background: #000; }
   .fg2-help__search kbd { display: block; padding: 2px 9px; border-radius: 7px; border: 1px solid rgba(255, 255, 255, 0.2); font: inherit; font-size: 15px; }
   .fg2-chat { grid-template-columns: 1fr auto; align-items: center; padding: 60px 110px 64px 72px; }
 }
+
+/* ---------- Medidas de opalapp.com a 390 px (ene 2027): vídeo 334×286, márgenes de 28, 80 entre secciones ---------- */
+@media (max-width: 899px) {
+  .fg2 .fg2-film__screen--video { aspect-ratio: 334 / 286; }
+  .fg2 .fg2-dia__ui { inset: 30% 0 0; gap: 10px; }
+  .fg2 .fg2-dia__word { font-size: 27px; }
+  .fg2-film__text { margin-top: 20px; gap: 4px; }
+  .fg2 .fg2-film__text p:last-child { margin-top: 6px; }
+  .fg2-paso .fg-phone { --s: 0.88; }
+  .fg2-rules .fg2-paso .fg-phone { --s: 0.82; }
+  .fg2 .fg2-rules { padding-bottom: 32px; }
+  .fg2-paso--rules { margin-top: 22px; }
+  .fg2-wrap--n { padding: 0 28px; }
+  .fg2-h2 { font-weight: 600; }
+  .fg2-section, .fg2-people { padding-top: 80px; }
+  .fg2-review { width: 290px; min-height: 261px; padding: 24px; border-radius: 24px; }
+  /* Las cuatro fotos forman un solo bloque redondeado */
+  .fg2-parts { gap: 6px; margin-top: 28px; border-radius: 32px; overflow: hidden; }
+  .fg2-part { aspect-ratio: 164 / 270; border-radius: 0; }
+  .fg2-part__cap b { font-size: 21px; }
+  .fg2-part__cap span { font-size: 13.5px; line-height: 18px; }
+  .fg2-posts { gap: 14px; }
+  .fg2-post { height: 210px; border-radius: 28px; }
+}
