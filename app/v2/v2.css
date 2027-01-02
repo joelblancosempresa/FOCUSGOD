@@ -644,7 +644,13 @@ html:has(.fg2--app), html:has(.fg2--app) body { background: #000; }
 .fg2-legal .fg2-prose > :last-child { margin-bottom: 0; }
 .fg2-legal .fg2-prose p { margin-bottom: 14px; }
 
-.fg2-go { margin-top: 96px; padding: 48px 24px 54px; border-radius: 32px; text-align: center; background: var(--grad-card); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14); }
+.fg2-go { position: relative; isolation: isolate; overflow: hidden; margin-top: 96px; padding: 48px 24px 54px; border-radius: 32px; text-align: center; background: radial-gradient(90% 46% at 50% 108%, rgba(255, 145, 40, 0.85), transparent), linear-gradient(180deg, #1b2123 0%, #2a251d 100%); background-origin: border-box; border: 1px solid rgba(255, 255, 255, 0.14); }
+/* Los colores se pasean por la caja: el amarillo y el rojo se cruzan y el naranja respira en medio */
+.fg2-go::before, .fg2-go::after { content: ""; position: absolute; z-index: -1; left: -50%; bottom: -62%; width: 130%; height: 125%; background: radial-gradient(closest-side, rgba(255, 191, 0, 0.85), rgba(255, 191, 0, 0.38) 50%, rgba(255, 191, 0, 0)); will-change: transform; animation: fg2-go-a 9s ease-in-out infinite alternate; }
+.fg2-go::after { left: 20%; background: radial-gradient(closest-side, rgba(255, 84, 50, 0.95), rgba(255, 84, 50, 0.42) 50%, rgba(255, 84, 50, 0)); animation: fg2-go-b 7s ease-in-out infinite alternate; }
+@keyframes fg2-go-a { 0% { transform: translate(-6%, 4%); } 50% { transform: translate(22%, -10%) scale(1.06); } 100% { transform: translate(52%, 2%); } }
+@keyframes fg2-go-b { 0% { transform: translate(6%, -6%); } 50% { transform: translate(-22%, 5%) scale(1.06); } 100% { transform: translate(-52%, -7%); } }
+@media (prefers-reduced-motion: reduce) { .fg2-go::before, .fg2-go::after { animation: none; } }
 .fg2 .fg2-go p { margin-top: 10px; font-size: 17px; line-height: 25px; color: rgba(255, 255, 255, 0.82); }
 .fg2-go .fg2-btn { margin-top: 26px; padding: 15px 28px; font-size: 18px; line-height: 22px; }
 
