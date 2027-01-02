@@ -50,10 +50,10 @@ const SAVED = [
 ];
 
 const PARTS = [
-  { t: "Oración", d: "Tus apps se abren al terminar tu oración del día.", src: "/ilus/bloqueo-orar-v3.jpg" },
-  { t: "Biblia", d: "Lee en la app o haz una foto a tu Biblia de papel.", src: "/ilus/bloqueo-biblia-v4.jpg" },
-  { t: "Iglesia", d: "Tus apps se bloquean mientras estás en la iglesia.", src: "/ilus/bloqueo-iglesia-v2.jpg" },
-  { t: "Noche", d: "Sin pantalla desde la hora que elijas hasta que amanece.", src: "/ilus/bloqueo-noche-v3.jpg" },
+  { t: "Oración", d: "Tus apps se abren al terminar tu oración del día.", src: "/v2/parte-oracion.jpg" },
+  { t: "Biblia", d: "Lee en la app o haz una foto a tu Biblia de papel.", src: "/v2/parte-biblia.jpg" },
+  { t: "Iglesia", d: "Tus apps se bloquean mientras estás en la iglesia.", src: "/v2/parte-iglesia.jpg" },
+  { t: "Noche", d: "Sin pantalla desde la hora que elijas hasta que amanece.", src: "/v2/parte-noche.jpg" },
 ];
 
 const STUDIES = [
