@@ -741,3 +741,15 @@ html:has(.fg2--app), html:has(.fg2--app) body { background: #000; }
 .fg2-proof::before { content: ""; position: absolute; z-index: -1; inset: -50px -46px -70px; background: radial-gradient(closest-side, rgba(16, 20, 20, 0.78), rgba(16, 20, 20, 0.5) 55%, rgba(16, 20, 20, 0)); }
 .fg2-proof__rate small { color: rgba(255, 255, 255, 0.8); }
 @media (min-width: 900px) { .fg2-proof::before { display: none; } }
+
+/* ---------- Portada en el iPhone: con la barra de Safari y el aviso del App Store quedan ~590 px; aquí cabe todo ---------- */
+@media (max-width: 899px) {
+  .fg2--app .fg2-hero { min-height: max(100svh, 620px); }
+  .fg2--app .fg2-hero__content { padding-top: 106px; }
+  .fg2--app .fg2-h1 { font-size: min(8.9vw, 44px); line-height: 1.1; padding-bottom: 4px; text-wrap: nowrap; }
+  .fg2--app .fg2-hero__sub { margin-top: 10px; max-width: 320px; font-size: 16px; line-height: 23px; }
+  .fg2--app .fg2-hero__cta { margin-top: 20px; height: 52px; font-size: 18px; }
+  .fg2--app .fg2-platforms { margin-top: 12px; }
+  .fg2--app .fg2-proof { margin-top: 20px; }
+  .fg2--app .fg2-proof__link { margin-top: 4px; font-size: 15px; }
+}

@@ -20,16 +20,18 @@ float ball(vec2 p){ vec2 i = floor(p), f = fract(p); float m = 0.;
     vec2 r = g + o - f; m += exp(-11. * dot(r, r)); }
   return 1. + log(m) / 11.; }   // suma suave: sin grietas entre bolas
 
+// 1 en el iPhone, 0 en ordenador: allí las nubes van más grandes, más nítidas y más altas
+float movil(){ return smoothstep(1., .65, R.x / R.y); }
 // Dónde hay nube: los lados, más anchos cuanto más abajo, y un banco que cierra la portada por debajo.
 float cover(vec2 p, float asp){
   float x = abs(p.x) / asp;
-  float side = smoothstep(mix(.03, .165, smoothstep(.1, .6, p.y)), .64, x - .02 * smoothstep(1., .5, asp));   // en el móvil, algo menos: que no pisen el texto
-  float bank = smoothstep(.34, .03, p.y - x * .2);
+  float side = smoothstep(mix(.03, .165, smoothstep(.1, .6, p.y)), .64, x - .05 * smoothstep(1., .5, asp));   // en el móvil, algo menos: que no pisen el texto
+  float bank = smoothstep(.34, .03, p.y - mix(x * .2, .1 + x * .42, movil()));
   return 1. - (1. - side) * (1. - bank);
 }
 // Altura de la nube en cada punto: la forma grande, los bultos y una pelusa fina que deshace el borde.
 float cloud(vec2 p, float asp){
-  float z = mix(1.55, 1., smoothstep(.5, 1.4, asp));   // en el móvil, bultos más pequeños
+  float z = mix(1., 1.3, movil());
   vec2 q = vec2(p.x + T * .006, p.y * 1.2 - T * .003) * z;
   q += (vec2(fbm(q * 3. + T * .02), fbm(q * 3. + 5.2 - T * .016)) - .47) * .15;
   float b = ball(q * 3.6) * .62 + ball(q * 8. + 3.7 + vec2(T * .016, -T * .018)) * .27 + ball(q * 18. + 8.1 + vec2(T * .035, -T * .04)) * .1;
@@ -65,13 +67,13 @@ void main(){
   vec3 light = gold * rays * fall * .75;
 
   // Nubes con volumen: se compara la altura con la de un poco más cerca de la luz (cerca: los bultos; lejos: la masa)
-  float c = cloud(p, asp), d = smoothstep(-.06, .42, c);
+  float c = cloud(p, asp), d = smoothstep(mix(-.06, -.02, movil()), mix(.42, .26, movil()), c);
   if (d > .002) {
     vec2 toL = normalize(src - p);
-    float relieve = (c - cloud(p + toL * .014, asp)) * 1.35 + (c - cloud(p + toL * .05, asp)) * .95;
+    float relieve = (1. + .45 * movil()) * ((c - cloud(p + toL * .014, asp)) * 1.35 + (c - cloud(p + toL * .05, asp)) * .95);
     float lit = exp(-dl * 1.05);
     float k = (.48 + relieve) * (.42 + lit * 1.25) + (1. - d) * lit * .2;
-    k = clamp(k, 0., 1.); k = k * (1.12 - .22 * k);   // que lo más claro no se queme
+    k = clamp(k * mix(1., .74, movil()), 0., 1.); k = k * (1.12 - .22 * k);   // que lo más claro no se queme
     // De la sombra a la luz en cuatro colores, sin saltos: azul noche, tierra, oro y crema
     vec3 body = mix(vec3(.10, .135, .155), vec3(.36, .31, .25), smoothstep(0., .36, k));
     body = mix(body, vec3(.76, .65, .47), smoothstep(.2, .68, k));
@@ -106,7 +108,7 @@ export default function HeroSky() {
     const uR = gl.getUniformLocation(pr, "R"), uT = gl.getUniformLocation(pr, "T");
 
     // ponytail: a media resolución para que vaya fluido en el móvil; las nubes son suaves y no se nota.
-    const size = () => { const k = Math.min(devicePixelRatio, 2) * 0.5; cv.width = cv.clientWidth * k; cv.height = cv.clientHeight * k; gl.viewport(0, 0, cv.width, cv.height); };
+    const size = () => { const k = Math.min(devicePixelRatio, 2) * (innerWidth < 700 ? 0.75 : 0.5); cv.width = cv.clientWidth * k; cv.height = cv.clientHeight * k; gl.viewport(0, 0, cv.width, cv.height); };
     size(); addEventListener("resize", size);
     const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
     let raf = 0, on = true; const t0 = performance.now();
