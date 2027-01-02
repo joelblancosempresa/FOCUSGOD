@@ -29,13 +29,13 @@ Web de marketing de la app FocusGod (iOS). Todo en español, textos cortos y hum
 La home está copiada de la estructura y medidas de opalapp.com, con nuestro contenido.
 
 - `app/page.tsx` → pinta `<Home dark app />` (versión oscura con el fondo de la app `#131F24`).
-- `app/v2/Home.tsx` — todas las secciones en orden: portada, cifra que cambia al bajar, cubo «Tu vela», tarjeta «Bloqueos», cubo «Primero, Dios», gente/reseñas (huecos por rellenar), velas de colores, momentos, prensa, blog, final, pie.
+- `app/v2/Home.tsx` — todas las secciones en orden: portada, cifra que cambia al bajar, vídeo «Tu vela» (`DiaConDios`), tarjeta «Bloqueos», cubo «Primero, Dios», gente/reseñas (huecos por rellenar), velas de colores, momentos, prensa, blog, final, pie.
 - `app/v2/client.tsx` — piezas con JS: `Nav`, velas Lottie (`Candle`, `HeroCandles`, colores de llama `LLAMAS` iguales que la app), `Saved`, `Reveal`, `HoursCounter` (contador de abajo).
 - `app/v2/HeroSky.tsx` — fondo animado de la portada (shader WebGL): nubes claras a los lados como la cueva de Opal, rayos que bajan desde arriba, estrellas.
 - `app/v2/Shell.tsx` — marco oscuro de las páginas interiores (`/blog`, artículos, `/ciencia`, `/about`, `/download`, `/soporte`, legales) y el pie, también el de la home. El menú está en `client.tsx` (`MENU`).
 - Colores de las tarjetas de los vídeos: `--grad-card` en `v2.css` (oro, naranja y coral). Velas que flotan junto al título: `FLOATS` en `Home.tsx`.
 - `app/v2/v2.css` — todo el estilo. Los bloques `.fg2--dark` / `.fg2--app` son la versión oscura que se usa; al final del archivo están los ajustes más recientes.
-- `components/PhoneScreens.tsx` — móviles animados (`ChooseAppsPhone`, `BibleScanPhone`).
+- `components/PhoneScreens.tsx` — móviles animados (`ChooseAppsPhone`, `BibleScanPhone` y `ChatPhone`, el chat de soporte). El marco (`.fg-phone`) está en `app/globals.css` y se escala con `--s`; siempre entero.
 - Animación de la vela: `public/v2/vela.js` (Lottie). Logo sin fondo: `public/logo-vela.png`.
 - Otras versiones para comparar (noindex): `/v1` (la home antigua), `/v2` (clara), `/v3` (negro puro), `/v4` (= la actual).
 - Versión anterior de la portada (cielo de noche con velas) guardada en el tag git `portada-noche-velas`.
@@ -55,4 +55,7 @@ La home está copiada de la estructura y medidas de opalapp.com, con nuestro con
 - Commit + `git push origin main` publica. Comprobar después en https://www.focusgodapp.com.
 
 ## Versiones de diseño guardadas
-`CIFRAS_DE_EJEMPLO` en `app/v2/Home.tsx` enseña u oculta el contador y las cifras inventadas (a la vista para probar; ponerlo en `false` o meter datos reales antes de promocionar la web). Los cambios sin publicar van en la rama `pruebas-diseno`; `main` es lo publicado. Cada diseño se guarda con un tag para poder volver: `diseno-1-opal` (antes de las nubes nuevas), `diseno-2-nubes`, `diseno-3-nubes-vivas`, `diseno-4-intermedio`, `diseno-5-iphone` y `diseno-6-iphone` (portada compacta y nubes más nítidas solo en móvil; probar siempre a 402×591, lo que deja Safari con el aviso del App Store).
+`CIFRAS_DE_EJEMPLO` en `app/v2/Home.tsx` enseña u oculta el contador y las cifras inventadas (a la vista para probar; ponerlo en `false` o meter datos reales antes de promocionar la web). Los cambios sin publicar van en la rama `pruebas-diseno`; `main` es lo publicado. Cada diseño se guarda con un tag para poder volver: `diseno-1-opal` (antes de las nubes nuevas), `diseno-2-nubes`, `diseno-3-nubes-vivas`, `diseno-4-intermedio`, `diseno-5-iphone` y `diseno-6-iphone` (portada compacta y nubes más nítidas solo en móvil; probar siempre a 402×591, lo que deja Safari con el aviso del App Store). `diseno-7-video`: vídeo real, móviles enteros y soporte nuevo.
+
+## Vídeo de gente real
+`public/v2/dia-con-dios.mp4`: cinco planos de 2,6 s de coverr.co (licencia: uso comercial gratis, sin atribución): a-woman-prays-with-closed-eyes-1468, flicking-through-bible-pages-3558, a-woman-walks-up-the-stairs-to-the-church-5766, a-man-carefully-reading-a-book-at-night-5418 y man-stands-by-the-sea-at-sunset. Aro, minutos y palabra se dibujan con código (`DIA` en `client.tsx`). Ojo con Mixkit: casi todos sus vídeos de orar y Biblia son «Restricted» (solo uso personal).

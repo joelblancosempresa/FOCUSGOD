@@ -246,3 +246,88 @@ export function HoursCounter() {
     </div>
   );
 }
+
+// Vídeo «un día con Dios»: cinco planos de 2,6 s (public/v2/dia-con-dios.mp4). El aro, los minutos y la palabra van con el reloj del vídeo.
+const PLANO = 2.6;
+const DIA: { palabra: string; min: number; d: string; x?: string }[] = [  // x: qué parte del plano se ve en el móvil, que recorta los lados
+  { palabra: "Ora", min: 10, d: "M12 2.500c.8 3.800 5.500 6.200 5.500 11.300a5.500 5.500 0 0 1-11 0c0-2.600 1.400-4.200 2.700-5.800.4 1.300 1 2 1.800 2.300C10.700 7.500 11 4.800 12 2.500Z" },
+  { palabra: "Lee", min: 15, d: "M12 6.500C10 4.800 7 4.300 3 4.500v14c4-.2 7 .3 9 2 2-1.700 5-2.200 9-2v-14c-4-.2-7 .3-9 2Zm0 0v14" },
+  { palabra: "Iglesia", min: 60, d: "M12 1.500v6M9.800 3.500h4.400M12 7.500l6 5v9H6v-9l6-5Zm-2 14v-4a2 2 0 0 1 4 0v4" },
+  { palabra: "Estudia", min: 30, x: "18%", d: "M4 20.500l1-4.500L16.500 4.500a2.100 2.100 0 0 1 3 3L8 19l-4 1.500ZM14.500 6.500l3 3" },
+  { palabra: "Descansa", min: 20, d: "M12 7.500a4.500 4.500 0 1 0 0 9 4.500 4.500 0 0 0 0-9ZM12 1.500v2.500M12 20v2.500M1.500 12H4M20 12h2.500M4.600 4.600l1.700 1.700M17.700 17.700l1.700 1.700M4.600 19.400l1.700-1.700M17.700 6.300l1.700-1.700" },
+];
+export function DiaConDios() {
+  const video = useRef<HTMLVideoElement>(null);
+  const aro = useRef<SVGPathElement>(null);
+  const num = useRef<HTMLSpanElement>(null);
+  const [i, setI] = useState(0);
+  useEffect(() => {
+    const v = video.current!; let raf = 0;
+    const pinta = () => {
+      const k = Math.min(DIA.length - 1, Math.floor(v.currentTime / PLANO));
+      const p = Math.min(1, (v.currentTime - k * PLANO) / (PLANO * 0.8));
+      const e = 1 - (1 - p) ** 3;
+      setI(k);
+      v.style.objectPosition = `${DIA[k].x ?? "50%"} 50%`;
+      num.current!.textContent = String(Math.round(DIA[k].min * e));
+      aro.current!.style.strokeDashoffset = String(100 - 100 * e);
+    };
+    const bucle = () => { pinta(); raf = requestAnimationFrame(bucle); };
+    // Con «reducir movimiento» se queda en una imagen fija.
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) { num.current!.textContent = String(DIA[0].min); aro.current!.style.strokeDashoffset = "0"; return; }
+    const io = new IntersectionObserver(([e]) => {
+      cancelAnimationFrame(raf);
+      if (e.isIntersecting) { v.play().catch(() => {}); bucle(); } else v.pause();
+    }, { rootMargin: "100px" });
+    io.observe(v);
+    return () => { io.disconnect(); cancelAnimationFrame(raf); };
+  }, []);
+  // Recorrido desde arriba en el centro, hacia la derecha, como el aro de Opal.
+  const d = "M100 3h48.500a48.500 47 0 0 1 0 94h-97a48.500 47 0 0 1 0-94h48.500";
+  return (
+    <div className="fg2-dia" role="img" aria-label="Personas orando, leyendo la Biblia, yendo a la iglesia, estudiando y descansando">
+      <video ref={video} src="/v2/dia-con-dios.mp4" poster="/v2/dia-con-dios.jpg" muted loop playsInline preload="none" />
+      <div className="fg2-dia__ui" aria-hidden="true">
+        <div className="fg2-dia__ring">
+          <svg viewBox="0 0 200 100"><path className="r0" d={d} /><path className="r1" d={d} pathLength={100} ref={aro} /></svg>
+          <div className="fg2-dia__num"><svg key={i} viewBox="0 0 24 24"><path d={DIA[i].d} /></svg><span ref={num}>0</span></div>
+        </div>
+        <p key={i} className="fg2-dia__word">{DIA[i].palabra}</p>
+      </div>
+    </div>
+  );
+}
+
+// Soporte: buscador y preguntas. Si no aparece, se le pregunta a Joel con lo que ya has escrito.
+const llano = (s: string) => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+export function Ayuda({ faqs, email }: { faqs: { q: string; a: string }[]; email: string }) {
+  const [q, setQ] = useState("");
+  const [todas, setTodas] = useState(false);
+  const input = useRef<HTMLInputElement>(null);
+  useEffect(() => {
+    const on = (e: KeyboardEvent) => { if (e.key === "/" && document.activeElement !== input.current) { e.preventDefault(); input.current?.focus(); } };
+    addEventListener("keydown", on); return () => removeEventListener("keydown", on);
+  }, []);
+  // Palabras de 4 letras o más, sin la terminación: «bloquean» también encuentra «bloqueo».
+  const palabras = llano(q).split(/[^a-z0-9]+/).filter((w) => w.length > 3).map((w) => w.slice(0, 6));
+  const buscando = palabras.length > 0;
+  const puntos = (f: { q: string; a: string }) => palabras.filter((w) => llano(f.q + " " + f.a).includes(w)).length;
+  const lista = buscando ? faqs.filter(puntos).sort((a, b) => puntos(b) - puntos(a)).slice(0, 5) : todas ? faqs : faqs.slice(0, 4);
+  return (
+    <div className="fg2-help__list">
+      <label className="fg2-help__search">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-4-4" /></svg>
+        <input ref={input} type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Cuéntanos qué te pasa" aria-label="Cuéntanos qué te pasa" enterKeyHint="search" />
+        <kbd aria-hidden="true">/</kbd>
+      </label>
+      {lista.map((f) => (
+        <details key={f.q}>
+          <summary><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" aria-hidden="true"><path d="M4 5h16v12h-8l-4 3.500V17H4V5Z" /></svg>{f.q}</summary>
+          <p>{f.a}</p>
+        </details>
+      ))}
+      {buscando && <a className="fg2-help__ask" href={`mailto:${email}?subject=${encodeURIComponent("Ayuda con FocusGod")}&body=${encodeURIComponent(q)}`}>{lista.length ? "¿No es esto? Pregúntale a Joel" : "No lo encuentro. Pregúntale a Joel"}</a>}
+      {!buscando && !todas && <button className="fg2-help__all" onClick={() => setTodas(true)}>Ver todas las preguntas</button>}
+    </div>
+  );
+}

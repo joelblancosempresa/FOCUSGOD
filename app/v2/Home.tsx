@@ -5,7 +5,7 @@
 import "./v2.css";
 import { CTA_HREF, CTA_PROPS } from "@/lib/cta";
 import { BLOG_IMAGES } from "@/lib/blog-images";
-import { Candle, HeroCandles, HoursCounter, Nav, Reveal, Saved } from "./client";
+import { Candle, DiaConDios, HeroCandles, HoursCounter, Nav, Reveal, Saved } from "./client";
 import { ChooseAppsPhone, BibleScanPhone } from "@/components/PhoneScreens";
 import HeroSky from "./HeroSky";
 import { Foot } from "./Shell";
@@ -81,11 +81,11 @@ const FLOATS = [
 
 const GEMS = ["dorada", "roja", "morada", "azul", "verde", "blanca"];
 
-function Film({ id, label, title, text, children }: { id: string; label: string; title: React.ReactNode; text: string; children: React.ReactNode }) {
+function Film({ id, label, title, text, children, video = false }: { video?: boolean; id: string; label: string; title: React.ReactNode; text: string; children: React.ReactNode }) {
   return (
     <section id={id} className="fg2-film fg2-wrap">
       <div className="fg2-rise">
-        <div className="fg2-film__screen">{children}</div>
+        <div className={`fg2-film__screen${video ? " fg2-film__screen--video" : ""}`}>{children}</div>
         <div className="fg2-film__text">
           <p className="fg2-label">{label}</p>
           <h2 className="fg2-h2">{title}</h2>
@@ -93,26 +93,6 @@ function Film({ id, label, title, text, children }: { id: string; label: string;
         </div>
       </div>
     </section>
-  );
-}
-
-// Escenas animadas (en Opal, vídeos): las piezas de las capturas del App Store, en movimiento.
-const Chip = ({ ic, t, pts, cls }: { ic: string; t: string; pts?: string; cls: string }) => (
-  <span className={`fg2-chip ${cls}`}><img src={`/v2/p/${ic}.webp`} alt="" />{t}{pts && <em>{pts}</em>}</span>
-);
-
-function SceneVela() {
-  return (
-    <div className="fg2-scene fg2-scene--vela" aria-hidden="true">
-      <div className="sc-glow" />
-      <img className="sc-bg sc-bg--1" src="/v2/vela-n4.png" alt="" />
-      <img className="sc-bg sc-bg--2" src="/v2/vela-n3.png" alt="" />
-      <img className="sc-bg sc-bg--3" src="/v2/vela-n4.png" alt="" />
-      <Candle className="sc-candle" />
-      <Chip cls="c1" ic="ic_biblia" t="Biblia de papel" pts="+40" />
-      <Chip cls="c2" ic="ic_orar" t="Oración" pts="+30" />
-      <Chip cls="c3" ic="ic_iglesia" t="Iglesia" pts="+25" />
-    </div>
   );
 }
 
@@ -151,13 +131,13 @@ export default function Home({ dark = false, app = false }: { dark?: boolean; ap
       {/* 2 · Tiempo recuperado */}
       <Saved items={SAVED} />
 
-      {/* 3 · La vela */}
-      <Film
+      {/* 3 · La vela: vídeo de gente real (Coverr, uso comercial libre) con el tiempo dibujado encima */}
+      <Film video
         id="vela"
         label="Tu vela"
         title={<>Tu <b>vela crece</b> cada vez<br />que buscas a <b>Dios.</b></>}
         text="Cada vez que oras, lees la Biblia o vas a la iglesia, tu vela suma luz y sube de nivel."
-      ><SceneVela /></Film>
+      ><DiaConDios /></Film>
 
       {/* 4 · Bloqueos */}
       <section id="bloqueos" className="fg2-film fg2-wrap">
