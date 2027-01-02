@@ -52,7 +52,7 @@ export function Nav({ home }: { home: string }) {
             {LINKS.map((l) => <a key={l.href} href={l.href}>{l.label}</a>)}
           </nav>
           <div className="fg2-nav__right">
-            <a href={CTA_HREF} {...CTA_PROPS} className="fg2-btn fg2-btn--sm">Descargar</a>
+            <a href={CTA_HREF} {...CTA_PROPS} className="fg2-btn fg2-btn--sm">Pruébala</a>
             <button className="fg2-burger" aria-label={open ? "Cerrar menú" : "Abrir menú"} aria-expanded={open} onClick={() => setOpen(!open)}>
               {open ? (
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M6 6l12 12M18 6L6 18" /></svg>
@@ -247,7 +247,7 @@ export function HoursCounter() {
   );
 }
 
-// Vídeo «un día con Dios»: cinco planos de 2,6 s (public/v2/dia-con-dios.mp4). El aro, el número (siempre hasta 100: al máximo en todo) y la palabra van con el reloj del vídeo.
+// Vídeo «un día con Dios»: cinco planos de 2,6 s (public/v2/dia-con-dios.mp4). El aro, el número (uno solo para todo el vídeo: acaba en 100) y la palabra van con el reloj del vídeo.
 const PLANO = 2.6;
 const DIA: { palabra: string; d: string; x?: string; relleno?: boolean }[] = [  // x: qué parte del plano se ve en el móvil, que recorta los lados
   { palabra: "Ora", x: "10%", relleno: true, d: "M238.15,177.18l-35.53-35.53L166.45,22.3A25.75,25.75,0,0,0,128,8,25.75,25.75,0,0,0,89.55,22.3L53.38,141.65,17.85,177.18a20,20,0,0,0,0,28.28l32.69,32.69a20,20,0,0,0,28.28,0l48.29-48.28c.31-.31.6-.62.89-.94.29.32.58.63.89.94l48.29,48.28a20,20,0,0,0,28.28,0l32.69-32.69A20,20,0,0,0,238.15,177.18ZM64.68,218.35l-27-27,11-11,27,27ZM116,158.75a19.85,19.85,0,0,1-5.86,14.14L92.68,190.35l-27-27,6.83-6.83a11.94,11.94,0,0,0,3-5l37-122.23a1.78,1.78,0,0,1,3.48.52Zm47.5,31.78-17.64-17.64A19.85,19.85,0,0,1,140,158.75v-129a1.78,1.78,0,0,1,3.48-.52l37,122.23a11.94,11.94,0,0,0,3,5l7.6,7.6Zm27.82,27.82-10.85-10.84,27.63-26.44,10.25,10.25Z" },  // manos orando: Phosphor Icons (MIT)
@@ -265,8 +265,7 @@ export function DiaConDios() {
     const v = video.current!; let raf = 0;
     const pinta = () => {
       const k = Math.min(DIA.length - 1, Math.floor(v.currentTime / PLANO));
-      const p = Math.min(1, (v.currentTime - k * PLANO) / (PLANO * 0.8));
-      const e = 1 - (1 - p) ** 3;
+      const e = Math.min(1, v.currentTime / (DIA.length * PLANO - 1.2));  // sube durante todo el vídeo y se queda 1,2 s en 100
       setI(k);
       v.style.objectPosition = `${DIA[k].x ?? "50%"} 50%`;
       num.current!.textContent = String(Math.round(100 * e));
@@ -296,19 +295,6 @@ export function DiaConDios() {
       </div>
     </div>
   );
-}
-
-// Vídeo de fondo de una tarjeta: solo corre mientras se ve; con «reducir movimiento» se queda la foto.
-export function Clip({ src, poster, label }: { src: string; poster: string; label: string }) {
-  const video = useRef<HTMLVideoElement>(null);
-  useEffect(() => {
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const v = video.current!;
-    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) v.play().catch(() => {}); else v.pause(); });
-    io.observe(v);
-    return () => io.disconnect();
-  }, []);
-  return <video ref={video} className="fg2-clip" src={src} poster={poster} aria-label={label} muted loop playsInline preload="none" />;
 }
 
 // Soporte: buscador y preguntas. Si no aparece, se le pregunta a Joel con lo que ya has escrito.

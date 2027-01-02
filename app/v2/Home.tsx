@@ -5,8 +5,8 @@
 import "./v2.css";
 import { CTA_HREF, CTA_PROPS } from "@/lib/cta";
 import { BLOG_IMAGES } from "@/lib/blog-images";
-import { Candle, Clip, DiaConDios, HeroCandles, HoursCounter, Nav, Reveal, Saved } from "./client";
-import { ChooseAppsPhone } from "@/components/PhoneScreens";
+import { Candle, DiaConDios, HeroCandles, HoursCounter, Nav, Reveal, Saved } from "./client";
+import { ChooseAppsPhone, BibleScanPhone } from "@/components/PhoneScreens";
 import HeroSky from "./HeroSky";
 import { Foot } from "./Shell";
 
@@ -111,13 +111,19 @@ function Film({ id, label, title, text, children, video = false }: { video?: boo
 }
 
 export default function Home({ dark = false, app = false }: { dark?: boolean; app?: boolean }) {
-  const tarjetas = (fila: number) => [0, 1].flatMap((copia) => RESENAS.filter((_, i) => i % 2 === fila).map(([texto, quien]) => (
-    <figure key={quien + copia} className="fg2-review" aria-hidden={copia === 1 || undefined}>
-      <span className="fg2-review__stars" aria-hidden="true">★★★★★</span>
-      <blockquote>{texto}</blockquote>
-      <figcaption>{quien}</figcaption>
+  const people = [
+    <div key="joel" className="fg2-person">
+      <img src="/ilus/onb-joel.jpg" alt="Joel Blanco" />
+      <div className="fg2-person__cap"><b>Joel Blanco</b><span>Creador de FocusGod</span></div>
+    </div>,
+    ...Array.from({ length: 7 }, (_, i) => <div key={i} className="fg2-person fg2-tbd">Testimonio</div>),
+  ];
+  const reviews = RESENAS.map(([texto, quien]) => (
+    <figure key={quien} className="fg2-review">
+      <blockquote>“{texto}”</blockquote>
+      <figcaption><span role="img" aria-label="5 estrellas">★★★★★</span>{quien}</figcaption>
     </figure>
-  )));
+  ));
 
   return (
     <div className={`fg2${dark ? " fg2--dark" : ""}${app ? " fg2--app" : ""}`}>
@@ -170,26 +176,26 @@ export default function Home({ dark = false, app = false }: { dark?: boolean; ap
       </section>
 
       {/* 5 · Antes de abrir una app (Autofocus en Opal) */}
-      <Film video
+      <Film
         id="primero-dios"
         label="Primero, Dios"
-        title={<>¿Abrir X?<br />Antes, habla con Él.</>}
+        title={<>¿Abrir Instagram?<br />Antes, habla con Él.</>}
         text="Cuando quieras abrir una app bloqueada, ora con los ojos cerrados o haz una foto a tu Biblia. La cámara no graba nada."
-      ><Clip src="/v2/x-bloqueada.mp4" poster="/v2/x-bloqueada.jpg" label="Una persona desliza en X, FocusGod la bloquea y le invita a orar" /></Film>
+      ><div className="fg2-paso"><BibleScanPhone /></div></Film>
       <div className="fg2-more"><a href="/download">Ver cómo funciona <Chev /></a></div>
 
       {/* 6 · Gente + cifras + reseñas (por rellenar) */}
       <section className="fg2-people">
         <div className="fg2-wrap--n">
           <h2 className="fg2-h2 fg2-h2--grad">Gente que pone<br /><b>a Dios primero.</b></h2>
-          <p className="fg2-people__sub">Lo que cuentan los primeros que la probaron.</p>
+          <p className="fg2-people__sub">Personas que usan FocusGod cada día.</p>
         </div>
-        <div className="fg2-marquee"><div className="fg2-marquee__track">{tarjetas(0)}</div></div>
-        <div className="fg2-marquee fg2-marquee--slow fg2-marquee--back"><div className="fg2-marquee__track">{tarjetas(1)}</div></div>
+        <div className="fg2-marquee"><div className="fg2-marquee__track">{people}{people}</div></div>
         {CIFRAS_DE_EJEMPLO && <div className="fg2-wrap--n">
           <div className="fg2-stats">{STATS.map(([n, t]) => <div key={t}><b>{n}</b><span>{t}</span></div>)}</div>
           <p className="fg2-stats__note">Cifras de ejemplo</p>
         </div>}
+        <div className="fg2-marquee fg2-marquee--slow"><div className="fg2-marquee__track">{reviews}{reviews}</div></div>
       </section>
 
       {/* 7 · Velas (en Opal, las gemas) */}

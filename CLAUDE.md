@@ -58,10 +58,10 @@ La home está copiada de la estructura y medidas de opalapp.com, con nuestro con
 `CIFRAS_DE_EJEMPLO` en `app/v2/Home.tsx` enseña u oculta el contador y las cifras inventadas (a la vista para probar; ponerlo en `false` o meter datos reales antes de promocionar la web). Los cambios sin publicar van en la rama `pruebas-diseno`; `main` es lo publicado. Cada diseño se guarda con un tag para poder volver: `diseno-1-opal` (antes de las nubes nuevas), `diseno-2-nubes`, `diseno-3-nubes-vivas`, `diseno-4-intermedio`, `diseno-5-iphone` y `diseno-6-iphone` (portada compacta y nubes más nítidas solo en móvil; probar siempre a 402×591, lo que deja Safari con el aviso del App Store). `diseno-7-video`: vídeo real, móviles enteros y soporte nuevo.
 
 ## Vídeo de gente real
-`public/v2/dia-con-dios.mp4`: cinco planos de 2,6 s de coverr.co (licencia: uso comercial gratis, sin atribución): a-religious-woman-places-a-lit-candle-and-prays-6910, flicking-through-bible-pages-3558, a-woman-walks-up-the-stairs-to-the-church-5766, a-man-carefully-reading-a-book-at-night-5418 y man-stands-by-the-sea-at-sunset. Aro, número (siempre hasta 100) y palabra se dibujan con código (`DIA` en `client.tsx`). Ojo con Mixkit: casi todos sus vídeos de orar y Biblia son «Restricted» (solo uso personal).
+`public/v2/dia-con-dios.mp4`: cinco planos de 2,6 s de coverr.co (licencia: uso comercial gratis, sin atribución): a-religious-woman-places-a-lit-candle-and-prays-6910, flicking-through-bible-pages-3558, a-woman-walks-up-the-stairs-to-the-church-5766, a-man-carefully-reading-a-book-at-night-5418 y man-stands-by-the-sea-at-sunset. Aro, número  y palabra se dibujan con código (`DIA` en `client.tsx`). Ojo con Mixkit: casi todos sus vídeos de orar y Biblia son «Restricted» (solo uso personal).
 
-`public/v2/x-bloqueada.mp4` («Primero, Dios»): manos reales con pantalla verde (coverr.co, scrolling-on-green-screen-iphone-2240, 1080p). La pantalla (X → bloqueada → orar) se pega fotograma a fotograma con `herramientas/x-bloqueada/` (`ui.html` → capturas, `track.py` → esquinas, `comp.py 50 345 164 262` → vídeo; necesita opencv).
+El número sube una sola vez en todo el vídeo y acaba en 100. El vídeo de X bloqueada en un móvil real se descartó; está entero en la etiqueta `diseno-9-x-resenas`.
 
 ## Reseñas
 `RESENAS` en `app/v2/Home.tsx`: las diez reales de la app (`Phase5_Commitment.swift`). No añadir inventadas.
-Etiquetas: `diseno-8-fotos` (fotos en momentos del día), `diseno-9-x-resenas` (vídeo de X, reseñas y marcador a 100).
+Etiquetas: `diseno-8-fotos` (fotos en momentos del día), `diseno-9-x-resenas` (vídeo de X, reseñas y marcador a 100). `diseno-10`: reseñas en una fila como Opal y móvil animado de vuelta.
