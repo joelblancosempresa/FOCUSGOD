@@ -247,14 +247,14 @@ export function HoursCounter() {
   );
 }
 
-// Vídeo «un día con Dios»: cinco planos de 2,6 s (public/v2/dia-con-dios.mp4). El aro, los minutos y la palabra van con el reloj del vídeo.
+// Vídeo «un día con Dios»: cinco planos de 2,6 s (public/v2/dia-con-dios.mp4). El aro, el número (siempre hasta 100: al máximo en todo) y la palabra van con el reloj del vídeo.
 const PLANO = 2.6;
-const DIA: { palabra: string; min: number; d: string; x?: string }[] = [  // x: qué parte del plano se ve en el móvil, que recorta los lados
-  { palabra: "Ora", min: 10, d: "M12 2.500c.8 3.800 5.500 6.200 5.500 11.300a5.500 5.500 0 0 1-11 0c0-2.600 1.400-4.200 2.700-5.800.4 1.300 1 2 1.800 2.300C10.700 7.500 11 4.800 12 2.500Z" },
-  { palabra: "Lee", min: 15, d: "M12 6.500C10 4.800 7 4.300 3 4.500v14c4-.2 7 .3 9 2 2-1.700 5-2.200 9-2v-14c-4-.2-7 .3-9 2Zm0 0v14" },
-  { palabra: "Iglesia", min: 60, d: "M12 1.500v6M9.800 3.500h4.400M12 7.500l6 5v9H6v-9l6-5Zm-2 14v-4a2 2 0 0 1 4 0v4" },
-  { palabra: "Estudia", min: 30, x: "18%", d: "M4 20.500l1-4.500L16.500 4.500a2.100 2.100 0 0 1 3 3L8 19l-4 1.500ZM14.500 6.500l3 3" },
-  { palabra: "Descansa", min: 20, d: "M12 7.500a4.500 4.500 0 1 0 0 9 4.500 4.500 0 0 0 0-9ZM12 1.500v2.500M12 20v2.500M1.500 12H4M20 12h2.500M4.600 4.600l1.700 1.700M17.700 17.700l1.700 1.700M4.600 19.400l1.700-1.700M17.700 6.300l1.700-1.700" },
+const DIA: { palabra: string; d: string; x?: string; relleno?: boolean }[] = [  // x: qué parte del plano se ve en el móvil, que recorta los lados
+  { palabra: "Ora", x: "10%", relleno: true, d: "M238.15,177.18l-35.53-35.53L166.45,22.3A25.75,25.75,0,0,0,128,8,25.75,25.75,0,0,0,89.55,22.3L53.38,141.65,17.85,177.18a20,20,0,0,0,0,28.28l32.69,32.69a20,20,0,0,0,28.28,0l48.29-48.28c.31-.31.6-.62.89-.94.29.32.58.63.89.94l48.29,48.28a20,20,0,0,0,28.28,0l32.69-32.69A20,20,0,0,0,238.15,177.18ZM64.68,218.35l-27-27,11-11,27,27ZM116,158.75a19.85,19.85,0,0,1-5.86,14.14L92.68,190.35l-27-27,6.83-6.83a11.94,11.94,0,0,0,3-5l37-122.23a1.78,1.78,0,0,1,3.48.52Zm47.5,31.78-17.64-17.64A19.85,19.85,0,0,1,140,158.75v-129a1.78,1.78,0,0,1,3.48-.52l37,122.23a11.94,11.94,0,0,0,3,5l7.6,7.6Zm27.82,27.82-10.85-10.84,27.63-26.44,10.25,10.25Z" },  // manos orando: Phosphor Icons (MIT)
+  { palabra: "Lee", d: "M12 6.500C10 4.800 7 4.300 3 4.500v14c4-.2 7 .3 9 2 2-1.700 5-2.200 9-2v-14c-4-.2-7 .3-9 2Zm0 0v14" },
+  { palabra: "Iglesia", d: "M12 1.500v6M9.800 3.500h4.400M12 7.500l6 5v9H6v-9l6-5Zm-2 14v-4a2 2 0 0 1 4 0v4" },
+  { palabra: "Estudia", x: "18%", d: "M4 20.500l1-4.500L16.500 4.500a2.100 2.100 0 0 1 3 3L8 19l-4 1.500ZM14.500 6.500l3 3" },
+  { palabra: "Descansa", d: "M12 7.500a4.500 4.500 0 1 0 0 9 4.500 4.500 0 0 0 0-9ZM12 1.500v2.500M12 20v2.500M1.500 12H4M20 12h2.500M4.600 4.600l1.700 1.700M17.700 17.700l1.700 1.700M4.600 19.400l1.700-1.700M17.700 6.300l1.700-1.700" },
 ];
 export function DiaConDios() {
   const video = useRef<HTMLVideoElement>(null);
@@ -269,12 +269,12 @@ export function DiaConDios() {
       const e = 1 - (1 - p) ** 3;
       setI(k);
       v.style.objectPosition = `${DIA[k].x ?? "50%"} 50%`;
-      num.current!.textContent = String(Math.round(DIA[k].min * e));
+      num.current!.textContent = String(Math.round(100 * e));
       aro.current!.style.strokeDashoffset = String(100 - 100 * e);
     };
     const bucle = () => { pinta(); raf = requestAnimationFrame(bucle); };
     // Con «reducir movimiento» se queda en una imagen fija.
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) { num.current!.textContent = String(DIA[0].min); aro.current!.style.strokeDashoffset = "0"; return; }
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) { num.current!.textContent = "100"; aro.current!.style.strokeDashoffset = "0"; return; }
     const io = new IntersectionObserver(([e]) => {
       cancelAnimationFrame(raf);
       if (e.isIntersecting) { v.play().catch(() => {}); bucle(); } else v.pause();
@@ -290,12 +290,25 @@ export function DiaConDios() {
       <div className="fg2-dia__ui" aria-hidden="true">
         <div className="fg2-dia__ring">
           <svg viewBox="0 0 200 100"><path className="r0" d={d} /><path className="r1" d={d} pathLength={100} ref={aro} /></svg>
-          <div className="fg2-dia__num"><svg key={i} viewBox="0 0 24 24"><path d={DIA[i].d} /></svg><span ref={num}>0</span></div>
+          <div className="fg2-dia__num"><svg key={i} viewBox={DIA[i].relleno ? "0 0 256 256" : "0 0 24 24"} className={DIA[i].relleno ? "relleno" : undefined}><path d={DIA[i].d} /></svg><span ref={num}>0</span></div>
         </div>
         <p key={i} className="fg2-dia__word">{DIA[i].palabra}</p>
       </div>
     </div>
   );
+}
+
+// Vídeo de fondo de una tarjeta: solo corre mientras se ve; con «reducir movimiento» se queda la foto.
+export function Clip({ src, poster, label }: { src: string; poster: string; label: string }) {
+  const video = useRef<HTMLVideoElement>(null);
+  useEffect(() => {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const v = video.current!;
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) v.play().catch(() => {}); else v.pause(); });
+    io.observe(v);
+    return () => io.disconnect();
+  }, []);
+  return <video ref={video} className="fg2-clip" src={src} poster={poster} aria-label={label} muted loop playsInline preload="none" />;
 }
 
 // Soporte: buscador y preguntas. Si no aparece, se le pregunta a Joel con lo que ya has escrito.

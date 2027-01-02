@@ -250,7 +250,13 @@
 .fg2-stats { margin: 40px auto 0; max-width: 520px; border-radius: 28px; overflow: hidden; }
 .fg2-stats .fg2-tbd { height: 420px; justify-content: center; align-items: center; }
 .fg2-stats__note { margin-top: 20px; font-size: 14px; color: var(--ink3); }
-.fg2-review { flex: none; width: 300px; height: 260px; border-radius: 24px; }
+.fg2-review { flex: none; width: 300px; min-height: 250px; margin: 0; padding: 24px; border-radius: 24px; display: flex; flex-direction: column; gap: 14px; text-align: left; background: rgba(255, 255, 255, 0.07); border: 1px solid rgba(255, 255, 255, 0.1); }
+.fg2-review__stars { color: #FFC93D; font-size: 17px; line-height: 1; letter-spacing: 0.12em; }
+.fg2-review blockquote { margin: 0; font-size: 17px; line-height: 25px; }
+.fg2-review figcaption { margin-top: auto; font-size: 15px; color: var(--ink3); }
+.fg2-marquee + .fg2-marquee { margin-top: 16px; }
+.fg2-marquee--back .fg2-marquee__track { animation-direction: reverse; }
+.fg2-clip { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 
 /* Velas (en Opal, las gemas) */
 .fg2-gems { position: relative; margin-top: 110px; padding: 140px 0 60px; overflow: hidden;
@@ -742,14 +748,15 @@ html:has(.fg2--app), html:has(.fg2--app) body { background: #000; }
 .fg2-dia__ring > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; fill: none; stroke-width: 5; stroke-linecap: round; }
 .fg2-dia__ring .r0 { stroke: rgba(255, 255, 255, 0.22); }
 .fg2-dia__ring .r1 { stroke: #FFC93D; stroke-dasharray: 100; stroke-dashoffset: 100; filter: drop-shadow(0 0 5px #FF9F1A); }
-.fg2-dia__num { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 0.16em; font-size: 74px; line-height: 1; font-weight: 600; letter-spacing: -0.04em; font-variant-numeric: tabular-nums;
+.fg2-dia__num { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 0.16em; font-size: 58px; line-height: 1; font-weight: 600; letter-spacing: -0.04em; font-variant-numeric: tabular-nums;
   filter: drop-shadow(0 0 10px rgba(255, 150, 20, 0.95)) drop-shadow(0 0 26px rgba(255, 120, 10, 0.6)); }
 .fg2-dia__num span { background: linear-gradient(180deg, #FFD34D, #FFF3CF); -webkit-background-clip: text; background-clip: text; color: transparent; padding-right: 0.05em; }
 .fg2-dia__num svg { width: 0.82em; height: 0.82em; fill: none; stroke: #FFDD77; stroke-width: 2.3; stroke-linecap: round; stroke-linejoin: round; }
+.fg2-dia__num svg.relleno { fill: #FFDD77; stroke: none; }
 .fg2 .fg2-dia__word { font-size: 32px; line-height: 1.1; font-weight: 600; letter-spacing: -0.03em; text-shadow: 0 2px 18px rgba(0, 0, 0, 0.55); animation: fg2-dia 0.45s cubic-bezier(0.2, 0.8, 0.2, 1); }
 .fg2-dia__num svg { animation: fg2-dia 0.45s cubic-bezier(0.2, 0.8, 0.2, 1); }
 @keyframes fg2-dia { from { opacity: 0; transform: translateY(10px) scale(0.94); } }
-@media (min-width: 900px) { .fg2-dia__ui { gap: 28px; } .fg2-dia__ring { width: 410px; } .fg2-dia__num { font-size: 116px; } .fg2 .fg2-dia__word { font-size: 50px; } }
+@media (min-width: 900px) { .fg2-dia__ui { gap: 28px; } .fg2-dia__ring { width: 410px; } .fg2-dia__num { font-size: 102px; } .fg2 .fg2-dia__word { font-size: 50px; } }
 
 /* ---------- Soporte, como el de Opal ---------- */
 .fg2-help { position: relative; isolation: isolate; text-align: center; }
