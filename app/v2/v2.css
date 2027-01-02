@@ -745,7 +745,7 @@ html:has(.fg2--app), html:has(.fg2--app) body { background: #000; }
 /* ---------- Portada en el iPhone: con la barra de Safari y el aviso del App Store quedan ~590 px; aquí cabe todo ---------- */
 @media (max-width: 899px) {
   .fg2--app .fg2-hero { min-height: max(100svh, 620px); }
-  .fg2--app .fg2-hero__content { padding-top: 106px; }
+  .fg2--app .fg2-hero__content { padding-top: clamp(106px, calc(100svh - 461px), 130px); }
   .fg2--app .fg2-h1 { font-size: min(8.9vw, 44px); line-height: 1.1; padding-bottom: 4px; text-wrap: nowrap; }
   .fg2--app .fg2-hero__sub { margin-top: 10px; max-width: 320px; font-size: 16px; line-height: 23px; }
   .fg2--app .fg2-hero__cta { margin-top: 20px; height: 52px; font-size: 18px; }
